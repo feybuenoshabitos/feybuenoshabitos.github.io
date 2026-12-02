@@ -386,8 +386,8 @@ html[data-sec="azul"] main .btn-azul{background:#fff;color:var(--azul);box-shado
       </div>
       <ul class="stats" aria-label="La membresía en números">
         <li><b data-n="2">2</b><span>VIVOS POR SEMANA</span></li>
-        <li><b data-n="2">2</b><span>CURSOS GRABADOS</span></li>
         <li><b data-n="100" data-suf="%">100%</b><span>CLASES GRABADAS</span></li>
+        <li><b>1:1</b><span>SESIONES CON MICA</span></li>
         <li><b data-n="3">3</b><span>PLANES PARA ELEGIR</span></li>
       </ul>
     </div>
@@ -563,7 +563,7 @@ html[data-sec="azul"] main .btn-azul{background:#fff;color:var(--azul);box-shado
       <div class="faq-lista" data-rev>
         <details class="faq-it"><summary>Necesito tener conocimientos bíblicos?</summary><div class="faq-r"><p>No. Podés venir como estás hoy y te vamos a ayudar a avanzar a tu propio ritmo.</p></div></details>
         <details class="faq-it"><summary>Las clases quedan grabadas?</summary><div class="faq-r"><p>Sí. Todas las clases quedan grabadas y disponibles instantáneamente.</p></div></details>
-        <details class="faq-it"><summary>Qué diferencia hay entre los planes?</summary><div class="faq-r"><p>Mensual es autodidacta. Seis Meses suma sesiones grupales todas las semanas y comunidad exclusiva en WhatsApp. Anual incorpora cuatro sesiones individuales y seguimiento personalizado con Mica.</p></div></details>
+        <details class="faq-it"><summary>Qué diferencia hay entre los planes?</summary><div class="faq-r"><p>Mensual es autodidacta: incluye la clase en vivo de los domingos, todas las clases anteriores grabadas y los módulos prácticos. Seis Meses suma la sesión grupal en vivo de los miércoles y la comunidad exclusiva en WhatsApp por 6 meses. Anual extiende la comunidad a 12 meses e incorpora cuatro sesiones 1:1 con Mica y acompañamiento personalizado.</p></div></details>
         <details class="faq-it"><summary>Cómo ingreso a la membresía?</summary><div class="faq-r"><p>El primer paso es escribirnos por WhatsApp. Te vamos a orientar para elegir el plan y después te vamos a acompañar con el acceso a la plataforma.</p></div></details>
         <details class="faq-it"><summary>Puedo hacer las clases si no estoy disponible en el horario en vivo?</summary><div class="faq-r"><p>Sí. Podés acceder a las grabaciones cuando tengas disponibilidad.</p></div></details>
       </div>
@@ -641,7 +641,7 @@ $$('[data-split]').forEach(splitChars);
 
 /* Números de la portada: cuentan al aparecer */
 function contarStats(){
-  $$('.stats b').forEach((b, k) => {
+  $$('.stats b[data-n]').forEach((b, k) => {
     const a = +b.dataset.n, suf = b.dataset.suf || '', t1 = performance.now() + 1000 + k * 120, dur = RM ? 1 : 1100;
     (function paso(now){
       const t = easeOut(clamp((now - t1) / dur));
