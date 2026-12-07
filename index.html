@@ -217,6 +217,32 @@ section h2{text-wrap:balance}
 .pcard-sello svg{flex:none}
 html[data-sec="azul"] main .pcard .btn-azul{background:var(--azul);color:#fff}
 
+/* ===== Donaciones ===== */
+.don{padding:72px 0}
+.don-grid{display:grid;gap:34px;align-items:center;max-width:1120px;margin:0 auto}
+.don h2{font-size:clamp(2.4rem,9vw,4.2rem);margin:0 0 18px}
+.don-lead{font:500 clamp(1.3rem,5vw,1.75rem)/1.35 var(--serif);color:var(--tinta);margin:0 0 18px;max-width:30ch}
+.don-txt{font-size:1.08rem;color:var(--tinta-2);max-width:46ch;margin:0}
+.don-txt strong{color:var(--azul)}
+.don-diez{display:flex;align-items:center;gap:18px;margin-top:26px}
+.don-diez b{font:700 clamp(3.2rem,12vw,4.4rem)/1 var(--serif);color:var(--azul);font-variant-numeric:lining-nums}
+.don-chips{display:flex;flex-wrap:wrap;gap:8px}
+.don-chips span{font-size:.86rem;font-weight:700;color:var(--tinta);background:#fff;border-radius:999px;padding:7px 13px;box-shadow:0 0 0 1px rgba(10,21,53,.08)}
+.don-caja{background:#fff;border-radius:30px;padding:30px 24px;box-shadow:0 0 0 1px rgba(10,21,53,.06),0 34px 70px -44px rgba(10,21,53,.45)}
+.don-caja h3{font-size:1.5rem;margin:0 0 20px;line-height:1.2}
+.don-op{padding:18px 0;border-top:1px solid var(--linea)}
+.don-op:last-of-type{border-bottom:1px solid var(--linea);margin-bottom:20px}
+.don-pais{display:block;font:800 .76rem/1.3 var(--sans);letter-spacing:.14em;color:var(--azul);margin-bottom:10px}
+.don-alias{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.don-alias small{display:block;font-size:.82rem;color:var(--tinta-2)}
+.don-alias code{font:700 1.2rem/1.2 var(--sans);color:var(--tinta);letter-spacing:.01em}
+.btn-sm{padding:11px 18px;font-size:.92rem}
+.btn-borde{background:#fff;color:var(--azul);box-shadow:inset 0 0 0 1.5px var(--azul)}
+.btn-borde:hover{background:#E9EEFF}
+.btn-paypal{width:100%;background:#003087;color:#fff;gap:10px}
+.btn-paypal:hover{background:#0b3f9e}
+.don-gracias{margin:0;text-align:center;font-weight:700;color:var(--tinta)}
+
 /* ===== No sabés qué plan elegir ===== */
 .duda{padding:64px 0}
 .duda-caja{position:relative;overflow:hidden;max-width:1120px;margin:0 auto;background:var(--tinta);color:#fff;border-radius:34px;padding:40px 24px;display:grid;gap:36px;box-shadow:0 50px 90px -50px rgba(10,21,53,.8)}
@@ -337,6 +363,9 @@ html[data-sec="azul"] main .btn-azul{background:#fff;color:var(--azul);box-shado
   .planes-grid{grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch;margin-top:56px}
   .pcard{padding:34px 28px 28px}
   .pcard-dest{padding:46px 30px 34px;margin:-18px 0}
+  .don{padding:104px 0}
+  .don-grid{grid-template-columns:1.1fr 1fr;gap:72px}
+  .don-caja{padding:40px 40px 34px}
   .duda{padding:110px 0}
   .duda-caja{grid-template-columns:1.1fr 1fr;gap:64px;align-items:center;padding:72px 72px}
   .bio{padding:96px 0}
@@ -349,7 +378,7 @@ html[data-sec="azul"] main .btn-azul{background:#fff;color:var(--azul);box-shado
   .globos{columns:3}
 }
 .rm *,.rm *::before,.rm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-.stats b,.titulo,.ld-tit,.ld-mem,h1,h2,h3,.cuenta b,.marca,.precio-n,.dentro-n,.cierre-dest{font-optical-sizing:auto;font-variation-settings:"SOFT" 100,"WONK" 0}
+.don-diez b,.don-lead,.stats b,.titulo,.ld-tit,.ld-mem,h1,h2,h3,.cuenta b,.marca,.precio-n,.dentro-n,.cierre-dest{font-optical-sizing:auto;font-variation-settings:"SOFT" 100,"WONK" 0}
 </style>
 </head>
 <body>
@@ -500,6 +529,36 @@ html[data-sec="azul"] main .btn-azul{background:#fff;color:var(--azul);box-shado
           </ul>
           <a class="btn btn-azul pcard-btn" href="https://api.whatsapp.com/send?phone=541124575202&amp;text=Hola!%20Quiero%20info%20sobre%20la%20membres%C3%ADa..." target="_blank" rel="noopener">Quiero el plan Anual</a>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5b. Donaciones -->
+  <section class="don" data-sec="papel" id="donaciones" aria-labelledby="t-don">
+    <div class="wrap don-grid">
+      <div class="don-izq">
+        <h2 id="t-don" class="scrub">Donaciones</h2>
+        <p class="don-lead" data-rev>Creemos que la fe también se acciona ayudando a quienes más lo necesitan.</p>
+        <p class="don-txt" data-rev>Por eso, el <strong>10% de cada membresía</strong> se destina a comprar alimentos, ropa, agua y colaborar con fundaciones y causas benéficas.</p>
+        <div class="don-diez" data-rev aria-hidden="true">
+          <b>10%</b>
+          <div class="don-chips"><span>Alimentos</span><span>Ropa</span><span>Agua</span><span>Fundaciones</span></div>
+        </div>
+      </div>
+      <div class="don-caja" data-rev>
+        <h3>También, podés colaborar sin ser parte de la membresía:</h3>
+        <div class="don-op">
+          <span class="don-pais">ARGENTINA</span>
+          <div class="don-alias">
+            <div><small>Alias</small><code id="alias">febuenoshabitos</code></div>
+            <button type="button" class="btn btn-borde btn-sm" id="copiar-alias">Copiar alias</button>
+          </div>
+        </div>
+        <div class="don-op">
+          <span class="don-pais">OTROS PAÍSES</span>
+          <a class="btn btn-paypal" href="https://paypal.me/MicaelaRebored" target="_blank" rel="noopener">Donar por PayPal</a>
+        </div>
+        <p class="don-gracias">Cada aporte nos ayuda a llegar a más personas. Gracias por contribuir!</p>
       </div>
     </div>
   </section>
@@ -790,6 +849,16 @@ const io2 = new IntersectionObserver(es => es.forEach(e => {
   })(t1);
 }), {threshold:.6});
 $$('[data-cuenta]').forEach(el => io2.observe(el));
+
+/* Copiar alias */
+const bAlias = $('#copiar-alias');
+bAlias.addEventListener('click', async () => {
+  const txt = $('#alias').textContent.trim();
+  try { await navigator.clipboard.writeText(txt); }
+  catch { const r = document.createRange(); r.selectNodeContents($('#alias')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); }
+  bAlias.textContent = '¡Copiado!';
+  setTimeout(() => bAlias.textContent = 'Copiar alias', 2000);
+});
 
 /* Botones que llevan a una sección */
 $$('[data-ir]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $(a.dataset.ir).scrollIntoView({behavior: RM ? 'auto' : 'smooth', block:'start'}); }));
