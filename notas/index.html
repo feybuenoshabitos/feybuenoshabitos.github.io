@@ -739,7 +739,7 @@ try{
         $('#lmsg').textContent='Este navegador no deja abrir la ventana de Google. Abrí el link en Chrome o Safari (si lo abriste desde Instagram o WhatsApp, tocá los tres puntos y elegí «Abrir en el navegador»).';
         $('#lcopy').hidden=false;
       }
-      else if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request')toast('No se pudo entrar. Probá de nuevo.');
+      else if(c!=='auth/cancelled-popup-request'){$('#lmsg').textContent='No se pudo completar la entrada ('+(c||(e&&e.message)||'error')+'). Probá de nuevo.';console.error(e)}
     }
   };
   $('#lgo').addEventListener('click',go);
