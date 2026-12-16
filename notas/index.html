@@ -267,17 +267,20 @@ main{height:100dvh;overflow:auto;position:relative}
   .lgo{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 28px;border:0;border-radius:999px;background:#1450F5;color:#fff;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 10px 30px -10px rgba(20,80,245,.6)}
   .lgo svg{background:#fff;border-radius:50%;padding:4px;width:26px;height:26px}
   #lout,#lcopy{display:block;margin:14px auto 0}
+  #gsi{display:flex;justify-content:center;min-height:44px}
   </style>
   <div>
     <span class="lb">Fe y Buenos Hábitos</span>
     <h1>Notas compartidas</h1>
     <p id="lmsg">Cargando…</p>
+    <div id="gsi"></div>
     <button class="lgo" id="lgo" type="button" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Entrar con Google</button>
     <button class="gh" id="lout" type="button" hidden>Entrar con otra cuenta</button>
     <button class="gh" id="lcopy" type="button" hidden>Copiar el link</button>
   </div>
 </section>
 <div id="toast" role="status"></div>
+<script src="https://accounts.google.com/gsi/client" async></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -721,7 +724,8 @@ const ALLOW=['arosvaz19@gmail.com','espiritualmic@gmail.com'];
 let subs=[];
 function login(msg,other){
   $('#login').hidden=false;$('#lmsg').textContent=msg;
-  $('#lgo').hidden=!!other;$('#lout').hidden=!other;
+  $('#gsi').hidden=!!other;$('#lout').hidden=!other;
+  if(!other&&window.gsiShow)gsiShow();
 }
 function stopAll(){
   for(const u of subs)try{u()}catch(e){}
@@ -743,8 +747,25 @@ try{
     }
   };
   $('#lgo').addEventListener('click',go);
-  $('#lout').addEventListener('click',async()=>{await auth.signOut();go()});
-  $('#salir').addEventListener('click',()=>auth.signOut());
+  const CID='652999887047-3gv64p64svda8afeptd9fm2p0dpb308m.apps.googleusercontent.com';
+  let gsiReady=false,gsiTries=0;
+  window.gsiShow=function(){
+    const g=window.google&&google.accounts&&google.accounts.id;
+    if(!g){if(++gsiTries<40)setTimeout(gsiShow,250);else{$('#lgo').hidden=false}return}
+    if(!gsiReady){
+      g.initialize({client_id:CID,auto_select:false,cancel_on_tap_outside:true,itp_support:true,use_fedcm_for_button:true,
+        callback:async r=>{
+          $('#lmsg').textContent='Entrando…';
+          try{await auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(r.credential))}
+          catch(e){$('#lmsg').textContent='No se pudo completar la entrada ('+((e&&e.code)||'error')+'). Probá de nuevo.';console.error(e)}
+        }});
+      gsiReady=true;
+    }
+    const el=$('#gsi');el.textContent='';
+    g.renderButton(el,{theme:'filled_blue',size:'large',shape:'pill',text:'signin_with',locale:'es',width:260});
+  };
+  $('#lout').addEventListener('click',async()=>{try{google.accounts.id.disableAutoSelect()}catch(e){}await auth.signOut()});
+  $('#salir').addEventListener('click',()=>{try{google.accounts.id.disableAutoSelect()}catch(e){}auth.signOut()});
   $('#lcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);toast('Link copiado')}catch(e){toast(location.href)}});
   auth.onAuthStateChanged(u=>{
     stopAll();
