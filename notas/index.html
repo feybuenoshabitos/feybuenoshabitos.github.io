@@ -195,7 +195,7 @@ main{height:100dvh;overflow:auto;position:relative}
     .chead h2{font:600 30px/1.1 var(--serif);margin:0 auto 0 0;letter-spacing:-.01em}
     .cnav{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px}
     .cnav .gh{min-height:40px;border-radius:999px;padding:6px 12px}
-    #crng{font-size:14px;font-weight:600;padding:0 6px;white-space:nowrap}
+    #cmes{font:600 15px/1 inherit;color:var(--ink);background:transparent;border:0;padding:8px 6px;min-height:40px;cursor:pointer}#cmes option{background:var(--bg);color:var(--ink)}
     .csub{color:var(--mute);font-size:14px;margin:0 0 20px}
     #cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:16px}
     .wk{background:var(--side);border:1px solid var(--line);border-radius:16px;padding:16px 16px 8px}
@@ -226,10 +226,10 @@ main{height:100dvh;overflow:auto;position:relative}
     <div class="chead">
       <button class="gh bk" id="cback" type="button">‹ Notas</button>
       <h2>Calendario de videos</h2>
-      <div class="cnav"><button class="gh" id="cprev" type="button" aria-label="4 semanas antes">‹</button><span id="crng"></span><button class="gh" id="cnext" type="button" aria-label="4 semanas después">›</button></div>
+      <div class="cnav"><button class="gh" id="cprev" type="button" aria-label="Mes anterior">‹</button><select id="cmes" aria-label="Elegir mes"></select><button class="gh" id="cnext" type="button" aria-label="Mes siguiente">›</button></div>
       <button class="gh" id="choy" type="button">Hoy</button>
     </div>
-    <p class="csub">4 videos por semana. Escribí el tema y tocá el estado para avanzarlo: Por grabar → Grabado → Subido.</p>
+    <p class="csub">Las semanas del mes elegido, cada una arranca el lunes. 4 videos por semana. Escribí el tema y tocá el estado para avanzarlo: Por grabar → Grabado → Subido.</p>
     <div id="cgrid"></div>
   </section>
 </main>
@@ -640,11 +640,22 @@ const mon=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDa
 const wkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const fd=d=>d.toLocaleDateString('es-AR',{day:'numeric',month:'short'}).replace('.','');
 const plus=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
-function calWeeks(){const m=plus(mon(new Date()),calOff*28);return [0,1,2,3].map(i=>plus(m,i*7))}
+const mesBase=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth()+calOff,1)};
+const mesTxt=d=>{const t=d.toLocaleDateString('es-AR',{month:'long'});return t[0].toUpperCase()+t.slice(1)+' '+d.getFullYear()};
+function calWeeks(){
+  const m=mesBase(),d=new Date(m);d.setDate(1+(8-d.getDay())%7);
+  const out=[];while(d.getMonth()===m.getMonth()){out.push(new Date(d));d.setDate(d.getDate()+7)}
+  return out;
+}
+function calMeses(){
+  const sel=$('#cmes'),n=new Date();let h='';
+  for(let i=Math.min(-6,calOff);i<=Math.max(12,calOff);i++){const d=new Date(n.getFullYear(),n.getMonth()+i,1);h+=`<option value="${i}"${i===calOff?' selected':''}>${esc(mesTxt(d))}</option>`}
+  sel.innerHTML=h;
+}
 function slots(wk){let n=4;for(const v of V.values())if(v.semana===wk&&v.n>n)n=v.n;return n}
 function calRender(){
   const ws=calWeeks(),today=wkey(mon(new Date()));
-  $('#crng').textContent=`${fd(ws[0])} – ${fd(plus(ws[3],6))}`;
+  calMeses();
   $('#cgrid').innerHTML=ws.map((d,i)=>{
     const k=wkey(d),n=slots(k);
     let li='';for(let j=1;j<=n;j++)li+=`<li class="vs" data-k="${k}_${j}"><span class="vn">${j}</span><textarea rows="1" placeholder="Tema del video ${j}" aria-label="Tema del video ${j}"></textarea><button type="button" class="vst" data-s="1"></button>${j>4?'<button type="button" class="gh vx" data-x="1" aria-label="Quitar este video">×</button>':''}</li>`;
@@ -701,6 +712,7 @@ $('#cgrid').addEventListener('click',async e=>{
   if(a){const wk=a.dataset.add,k=`${wk}_${slots(wk)+1}`;vqueue(k,{},true);calRender();const t=document.querySelector(`[data-k="${k}"] textarea`);if(t)t.focus()}
 });
 $('#cprev').addEventListener('click',()=>{calOff--;calRender()});
+$('#cmes').addEventListener('change',e=>{calOff=+e.target.value;calRender()});
 $('#cnext').addEventListener('click',()=>{calOff++;calRender()});
 $('#choy').addEventListener('click',()=>{calOff=0;calRender()});
 $('#cback').addEventListener('click',home);
