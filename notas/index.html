@@ -125,6 +125,9 @@ main{height:100dvh;overflow:auto;position:relative}
 .ov .row{display:flex;gap:8px;justify-content:flex-end}
 #pkl{list-style:none;margin:10px 0;padding:0;max-height:48vh;overflow:auto}
 #pkl .it[disabled]{opacity:.5;cursor:default}
+#pkl .it .t{white-space:normal;overflow-wrap:anywhere}
+#pkl .nueva .t{color:var(--acc);font-weight:600}
+.cplk{margin:0;font-size:13px;color:var(--acc);font-weight:600}
 #pk .tip{font-size:13px;color:var(--mute);margin:0 0 4px}
 .danger{background:var(--no);color:#fff;border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;font-size:14px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:14px;padding:10px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10;max-width:calc(100% - 32px)}
@@ -238,12 +241,13 @@ main{height:100dvh;overflow:auto;position:relative}
 </div>
 <div id="cf" class="ov" hidden><div><p>¿Eliminar esta nota? Si solo ya no va, mejor marcala como <b>No va</b> así queda registro.</p><div class="row"><button class="gh" id="cfno" type="button">Cancelar</button><button class="danger" id="cfyes" type="button">Eliminar</button></div></div></div>
 <div id="pk" class="ov" hidden><div>
-  <input class="in" id="pkq" type="search" placeholder="Buscar o escribir una nota nueva" aria-label="Buscar nota para conectar">
+  <input class="in" id="pkq" type="search" placeholder="Buscar una nota para conectar" aria-label="Buscar nota para conectar">
   <ul id="pkl"></ul>
   <p class="tip">También podés escribir [[Título de otra nota]] dentro del texto.</p>
   <div class="row"><button class="gh" id="pkx" type="button">Cerrar</button></div>
 </div></div>
 <div id="cp" class="ov" hidden><div role="dialog" aria-label="Nueva nota">
+  <p class="cplk" id="cplk" hidden></p>
   <textarea id="cpt" rows="1" placeholder="Título (opcional)" aria-label="Título"></textarea>
   <textarea id="cpx" placeholder="Escribí la idea completa…" aria-label="Texto de la nota"></textarea>
   <div class="chips" id="cptipo" role="group" aria-label="Tipo">
@@ -418,12 +422,24 @@ async function create(title,go,linkTo,o={}){
 
 /* Anotar (estilo Keep) */
 const cpt=$('#cpt'),cpx=$('#cpx');let cptipo='Idea';
-const draft=()=>{try{localStorage.setItem('fbh-draft',JSON.stringify({t:cpt.value,x:cpx.value,k:cptipo}))}catch(e){}};
+let cpLink=null;
+const draft=()=>{if(cpLink)return;try{localStorage.setItem('fbh-draft',JSON.stringify({t:cpt.value,x:cpx.value,k:cptipo}))}catch(e){}};
 const setTipo=v=>{cptipo=v;for(const b of document.querySelectorAll('#cptipo button'))b.setAttribute('aria-pressed',String(b.dataset.v===v))};
-try{const d=JSON.parse(localStorage.getItem('fbh-draft')||'null');if(d){cpt.value=d.t||'';cpx.value=d.x||'';setTipo(d.k||'Idea')}}catch(e){}
-const cpClose=()=>{$('#cp').hidden=true};
+function cpLoad(){cpt.value='';cpx.value='';setTipo('Idea');try{const d=JSON.parse(localStorage.getItem('fbh-draft')||'null');if(d){cpt.value=d.t||'';cpx.value=d.x||'';setTipo(d.k||'Idea')}}catch(e){}}
+cpLoad();
+function cpOpen(link,text){
+  cpLink=link||null;
+  if(cpLink){
+    const n=notes.get(cpLink);cpt.value='';cpx.value=text||'';setTipo('Idea');
+    $('#cplk').textContent='Se va a conectar con: '+((n&&n.titulo)||'Sin título');
+    $('#cpc').textContent='Cancelar';$('#cpd').hidden=true;
+  }else{$('#cpc').textContent='Cerrar y seguir después';$('#cpd').hidden=false}
+  $('#cplk').hidden=!cpLink;$('#cp').hidden=false;grow(cpt);grow(cpx);
+  const f=(cpx.value||!cpt.value)?cpx:cpt;f.focus();try{f.setSelectionRange(f.value.length,f.value.length)}catch(e){}
+}
+const cpClose=()=>{$('#cp').hidden=true;if(cpLink){cpLink=null;cpLoad()}};
 function cpClear(){cpt.value='';cpx.value='';setTipo('Idea');try{localStorage.removeItem('fbh-draft')}catch(e){}}
-$('#qbtn').addEventListener('click',()=>{$('#cp').hidden=false;grow(cpt);grow(cpx);(cpx.value||!cpt.value?cpx:cpt).focus()});
+$('#qbtn').addEventListener('click',()=>cpOpen(null));
 cpt.addEventListener('input',draft);cpx.addEventListener('input',draft);
 cpt.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();cpx.focus()}});
 $('#cptipo').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){setTipo(b.dataset.v);draft()}});
@@ -432,9 +448,10 @@ $('#cps').addEventListener('click',async e=>{
   const t=cpt.value.trim(),x=cpx.value.trim();
   if(!t&&!x){toast('Escribí algo primero');cpx.focus();return}
   const title=t||x.split('\n')[0].slice(0,70);
-  const k=cptipo;cpClose();
-  const ok=await create(title,false,null,{cuerpo:x,estado:b.dataset.v,tipo:k});
-  if(ok)cpClear();else $('#cp').hidden=false;
+  const k=cptipo,lk=cpLink;$('#cp').hidden=true;
+  const ok=await create(title,false,lk,{cuerpo:x,estado:b.dataset.v,tipo:k});
+  if(!ok){$('#cp').hidden=false;return}
+  if(lk){cpLink=null;cpLoad()}else cpClear();
 });
 $('#cpc').addEventListener('click',cpClose);
 $('#cpd').addEventListener('click',()=>{cpClear();cpClose();toast('Nota descartada')});
@@ -457,8 +474,8 @@ function pkr(){
   const arr=[...notes.values()].filter(n=>n.id!==cur&&(!ql||(n.titulo||'').toLowerCase().includes(ql))).sort((a,b)=>(b.editado||0)-(a.editado||0));
   const exact=arr.some(n=>(n.titulo||'').trim().toLowerCase()===ql);
   let h=arr.map(n=>`<li class="${est(n)}"><button type="button" class="it" data-id="${esc(n.id)}"${nb.has(n.id)?' disabled':''}><span class="t">${esc(n.titulo||'Sin título')}</span><span class="d">${esc(E[est(n)])}${nb.has(n.id)?' · ya conectada':''}</span></button></li>`).join('');
-  if(q&&!exact)h=`<li><button type="button" class="it" data-new="1"><span class="t">+ Crear «${esc(q)}» y conectar</span><span class="d">Nota nueva en Por decidir</span></button></li>`+h;
-  $('#pkl').innerHTML=h||'<li class="none">No hay otras notas todavía. Escribí un título para crear una.</li>';
+  if(!exact)h=`<li class="nueva"><button type="button" class="it" data-new="1"><span class="t">+ Escribir una nota nueva y conectarla</span><span class="d">${q?'Empieza con «'+esc(q.length>40?q.slice(0,40)+'…':q)+'»':'Se abre la nota completa para escribir'}</span></button></li>`+h;
+  $('#pkl').innerHTML=h;
 }
 $('#addlk').addEventListener('click',()=>{$('#pkq').value='';pkr();$('#pk').hidden=false;$('#pkq').focus()});
 $('#pkq').addEventListener('input',pkr);
@@ -467,7 +484,7 @@ $('#pkx').addEventListener('click',()=>{$('#pk').hidden=true});
 $('#pkl').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;
   $('#pk').hidden=true;
-  if(b.dataset.new)create($('#pkq').value.trim(),false,cur);else link(b.dataset.id);
+  if(b.dataset.new)cpOpen(cur,$('#pkq').value.trim());else link(b.dataset.id);
 });
 
 $('#q').addEventListener('input',tree);
@@ -506,7 +523,7 @@ $('#cfyes').addEventListener('click',async()=>{
   try{await db.doc('notas/'+id).delete();notes.delete(id);home();toast('Nota eliminada')}
   catch(e){toast(ro?'Solo lectura: no podés eliminar.':'No se pudo eliminar.')}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#cf').hidden=true;$('#pk').hidden=true;$('#cp').hidden=true}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#cf').hidden=true;$('#pk').hidden=true;if(!$('#cp').hidden)cpClose()}});
 
 /* Red de notas */
 const cv=$('#gc'),cx=cv.getContext('2d'),gp=new Map();
