@@ -742,7 +742,7 @@ function calRender(){
     const k=wkey(d),n=slots(k);
     let li='';for(let j=1;j<=n;j++)li+=`<li class="vs" data-k="${k}_${j}"><span class="vn">${j}</span><textarea rows="1" placeholder="Tema del video ${j}" aria-label="Tema del video ${j}"></textarea><button type="button" class="vst" data-s="1"></button>${j>4?'<button type="button" class="gh vx" data-x="1" aria-label="Quitar este video">×</button>':''}</li>`;
     const tag=k===today?'<span class="tag">Esta semana</span>':'';
-    return `<section class="wk${k===today?' now':''}" data-w="${k}" data-n="${n}"><div class="wh"><div><b>Semana ${i+1}${tag}</b><small>${fd(d)} al ${fd(plus(d,6))}</small></div><div class="prog"><span data-p></span><div class="pb" data-pb></div></div></div><ol>${li}</ol><button type="button" class="gh addv" data-add="${k}">+ Agregar otro video</button></section>`;
+    return `<section class="wk${k===today?' now':''}" data-w="${k}" data-n="${n}"><div class="wh"><div><b>Semana ${i+1}${tag}</b></div><div class="prog"><span data-p></span><div class="pb" data-pb></div></div></div><ol>${li}</ol><button type="button" class="gh addv" data-add="${k}">+ Agregar otro video</button></section>`;
   }).join('');
   calSync();
 }
