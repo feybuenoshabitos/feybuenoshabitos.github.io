@@ -274,13 +274,25 @@ main{height:100dvh;overflow:auto;position:relative}
   .lgo svg{background:#fff;border-radius:50%;padding:4px;width:26px;height:26px}
   #lout,#lcopy{display:block;margin:14px auto 0}
   #gsi{display:flex;justify-content:center;min-height:44px}
+  .or{color:var(--mute);font-size:13px;margin:22px 0 10px}
+  .lmail{display:grid;gap:8px;max-width:320px;margin:0 auto}
+  .lmail .in{text-align:center}
+  .lsend{min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--side);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer}
+  .lsend:hover{border-color:var(--acc)}
   </style>
   <div>
     <span class="lb">Fe y Buenos Hábitos</span>
     <h1>Notas compartidas</h1>
     <p id="lmsg">Cargando…</p>
+    <div id="lopts">
     <div id="gsi"></div>
     <button class="lgo" id="lgo" type="button" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Entrar con Google</button>
+    <div class="or">o, si el botón de Google no te funciona</div>
+    <form id="lmail" class="lmail" autocomplete="on">
+      <input class="in" id="lem" type="email" placeholder="Tu mail" autocomplete="email" aria-label="Tu mail" required>
+      <button class="lsend" id="lsend" type="submit">Enviarme un link para entrar</button>
+    </form>
+    </div>
     <button class="gh" id="lout" type="button" hidden>Entrar con otra cuenta</button>
     <button class="gh" id="lcopy" type="button" hidden>Copiar el link</button>
   </div>
@@ -755,7 +767,7 @@ const ALLOW=['arosvaz19@gmail.com','espiritualmic@gmail.com'];
 let subs=[];
 function login(msg,other){
   $('#login').hidden=false;$('#lmsg').textContent=msg;
-  $('#gsi').hidden=!!other;$('#lout').hidden=!other;
+  $('#lopts').hidden=!!other;$('#lout').hidden=!other;
   if(!other&&window.gsiShow)gsiShow();
 }
 function stopAll(){
@@ -778,6 +790,36 @@ try{
     }
   };
   $('#lgo').addEventListener('click',go);
+  let linkPend=auth.isSignInWithEmailLink(location.href);
+  async function linkDone(em){
+    $('#lmsg').textContent='Entrando…';
+    try{
+      await auth.signInWithEmailLink(em,location.href);
+      try{localStorage.removeItem('fbh-email')}catch(e){}
+      linkPend=false;history.replaceState(null,'',location.pathname);
+    }catch(e){
+      linkPend=false;history.replaceState(null,'',location.pathname);
+      $('#lmsg').textContent=(e&&e.code==='auth/invalid-action-code'||e&&e.code==='auth/expired-action-code')?'Ese link ya se usó o venció. Pedí uno nuevo abajo.':'No se pudo entrar con el link ('+((e&&e.code)||'error')+'). Pedí uno nuevo.';
+    }
+  }
+  $('#lmail').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const em=$('#lem').value.trim().toLowerCase();if(!em)return;
+    if(!ALLOW.includes(em)){$('#lmsg').textContent=`${em} no tiene acceso a estas notas.`;return}
+    if(linkPend){linkDone(em);return}
+    $('#lsend').disabled=true;
+    try{
+      await auth.sendSignInLinkToEmail(em,{url:location.origin+location.pathname,handleCodeInApp:true});
+      try{localStorage.setItem('fbh-email',em)}catch(x){}
+      $('#lmsg').textContent=`Listo: te mandamos un link a ${em}. Abrilo en este mismo navegador. Si no lo ves en unos minutos, revisá Spam o Promociones.`;
+    }catch(x){$('#lmsg').textContent='No se pudo mandar el link ('+((x&&x.code)||'error')+'). Probá de nuevo.'}
+    $('#lsend').disabled=false;
+  });
+  if(linkPend){
+    let em='';try{em=localStorage.getItem('fbh-email')||''}catch(e){}
+    if(em)linkDone(em);
+    else setTimeout(()=>{$('#lmsg').textContent='Escribí tu mail para terminar de entrar.';$('#lsend').textContent='Entrar';$('#lem').focus()},600);
+  }
   const CID='652999887047-3gv64p64svda8afeptd9fm2p0dpb308m.apps.googleusercontent.com';
   let gsiReady=false,gsiTries=0;
   window.gsiShow=function(){
