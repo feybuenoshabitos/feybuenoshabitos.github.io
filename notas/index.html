@@ -71,6 +71,7 @@ aside{background:var(--side);border-right:1px solid var(--line);display:flex;fle
   <button class="gh nav" id="bbtn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="6" height="8" rx="1.6"/><rect x="10" y="2" width="6" height="5" rx="1.6"/><rect x="2" y="12" width="6" height="4" rx="1.6"/><rect x="10" y="9" width="6" height="7" rx="1.6"/></g></svg>Tablero de notas</button>
   <button class="gh nav" id="gbtn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 5 9 9l5-5M9 9v5"/></g><g fill="currentColor"><circle cx="4" cy="5" r="2.2"/><circle cx="14" cy="4" r="2.2"/><circle cx="9" cy="9" r="2.6"/><circle cx="9" cy="14.5" r="2"/></g></svg>Red de notas</button>
   <button class="gh nav" id="cbtn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="3.5" width="14" height="12.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 7.5h14M6 2v3M12 2v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="6" cy="11" r="1.2" fill="currentColor"/><circle cx="9" cy="11" r="1.2" fill="currentColor"/><circle cx="12" cy="11" r="1.2" fill="currentColor"/></svg>Calendario de videos</button>
+  <button class="gh nav" id="mbtn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="6.5" cy="6" r="2.6"/><path d="M1.8 15c.5-2.8 2.4-4.3 4.7-4.3s4.2 1.5 4.7 4.3"/><circle cx="12.6" cy="6.6" r="2.1"/><path d="M12.2 10.7c2 .1 3.5 1.4 4 3.8"/></g></svg>Miembros</button>
   <a class="gh nav" id="dbtn" href="https://drive.google.com/drive/folders/1DGJ3CL3GsSzzDRUOvA5quL4IgXN-I6H-" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6.2 2.5h5.6l4.7 8.2-2.8 4.8H4.3L1.5 10.7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.2 2.5l4.7 8.2h5.6M11.8 2.5 7.1 10.7 4.3 15.5M1.5 10.7h9.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Drive de videos<svg class="ext" width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M5 2H2v9h9V8M7.5 1.5h4v4M11.5 1.5 6 7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></a>
   <nav id="tree" aria-label="Notas"></nav>
   <div class="foot"><span id="st">Conectando…</span><button class="gh" id="modo" type="button"></button><button class="gh" id="salir" type="button">Salir</button></div>
@@ -148,6 +149,44 @@ main{height:100dvh;overflow:auto;position:relative}
 @media(max-width:760px){main{display:none}.open aside{display:none}.open main{display:block}.bk{display:inline-flex}#ed{padding:8px 18px 90px}#ti{font-size:24px}#empty h1{font-size:34px}}
 </style>
 <main id="main">
+  <section id="miem" hidden>
+    <style>
+    #miem{max-width:1100px;margin:0 auto;padding:14px 24px 90px}
+    .mstat{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+    .mstat div{background:var(--side);border:1px solid var(--line);border-radius:14px;padding:10px 16px;min-width:130px}
+    .mstat b{display:block;font:600 26px/1.15 var(--serif)}
+    .mstat span{font-size:13px;color:var(--mute)}
+    #mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+    .mb{background:var(--side);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:10px;box-shadow:inset 3px 0 0 var(--c)}
+    .mb.activa{--c:var(--si)}.mb.poca{--c:var(--pen)}.mb.nada{--c:var(--no)}
+    .mbh{display:flex;align-items:center;gap:6px}
+    .mn{flex:1;font:600 20px/1.2 var(--serif);border:0;background:none;outline:none;padding:4px 0;color:var(--ink)}
+    .mn::placeholder{color:var(--mute)}
+    .mx{min-height:36px;padding:4px 10px;font-size:13px}
+    .mx.sure{background:var(--no);color:#fff}
+    .mrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+    .ml{font-size:13px;color:var(--mute);min-width:6.5em}
+    .mact{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px;flex-wrap:wrap}
+    .mact button{border:0;background:none;color:var(--mute);font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;min-height:34px;cursor:pointer;display:flex;align-items:center;gap:6px}
+    .mact button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 24%,transparent);color:var(--ink)}
+    .mact .activa{--c:var(--si)}.mact .poca{--c:var(--pen)}.mact .nada{--c:var(--no)}
+    .mpay{display:flex;gap:6px}
+    .mb select,.mb input[type=number],.mb input[type=date]{font-size:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-height:40px}
+    .mb input[type=number]{width:7.5em}
+    .mago{font-size:13px;color:var(--mute)}
+    .mb textarea{width:100%;font-size:15px;line-height:1.45;background:none;border:0;border-top:1px solid var(--line);padding:9px 0 0;resize:none;outline:none;field-sizing:content;min-height:30px;color:var(--ink)}
+    .mb textarea::placeholder{color:var(--mute)}
+    @media(max-width:760px){#miem{padding:8px 14px 90px}.ml{min-width:0;width:100%}}
+    </style>
+    <div class="bhead">
+      <button class="gh bk" id="mback" type="button">‹ Notas</button>
+      <h2>Miembros</h2>
+      <button class="bnew" id="madd" type="button">+ Agregar miembro</button>
+    </div>
+    <div class="mstat" id="mstat"></div>
+    <div class="bfil" id="mfil" role="group" aria-label="Filtrar por actividad"></div>
+    <div id="mgrid"></div>
+  </section>
   <section id="board" hidden>
     <style>
     #board{max-width:1180px;margin:0 auto;padding:14px 24px 90px}
@@ -415,9 +454,10 @@ function fill(force){
 
 function view(v){
   mode=v;
-  $('#empty').hidden=v!=='empty';$('#board').hidden=v!=='board';$('#ed').hidden=v!=='ed';$('#gv').hidden=v!=='graph';$('#cal').hidden=v!=='cal';
+  $('#empty').hidden=v!=='empty';$('#board').hidden=v!=='board';$('#ed').hidden=v!=='ed';$('#gv').hidden=v!=='graph';$('#cal').hidden=v!=='cal';$('#miem').hidden=v!=='miem';
   document.body.classList.toggle('open',v!=='empty');
-  $('#gbtn').classList.toggle('on',v==='graph');$('#bbtn').classList.toggle('on',v==='board');$('#cbtn').classList.toggle('on',v==='cal');
+  $('#gbtn').classList.toggle('on',v==='graph');$('#bbtn').classList.toggle('on',v==='board');$('#cbtn').classList.toggle('on',v==='cal');$('#mbtn').classList.toggle('on',v==='miem');
+  if(v==='miem')mRender();
   if(v==='cal')calRender();
   if(v==='board')board();
   if(v==='graph')gstart();else gstop();
@@ -800,6 +840,104 @@ $('#choy').addEventListener('click',()=>{calOff=0;calRender()});
 $('#cback').addEventListener('click',home);
 $('#cbtn').addEventListener('click',()=>{if(mode==='cal')home();else{cur=null;view('cal')}});
 
+/* Miembros */
+const M=new Map(),mpend=new Set(),mbusy=new Set(),mtim={};
+const MA={activa:'Activa',poca:'Poca actividad',nada:'Sin actividad'},MB={activa:'Activa',poca:'Poca',nada:'Sin actividad'};
+let mf='todos';
+function ago(iso){
+  if(!iso)return'';const [y,m,d]=iso.split('-').map(Number);const a=new Date(y,m-1,d),n=new Date();
+  if(a>n)return'(todavía no empezó)';
+  let mo=(n.getFullYear()-a.getFullYear())*12+n.getMonth()-a.getMonth();if(n.getDate()<a.getDate())mo--;
+  if(mo<1){const dd=Math.floor((n-a)/864e5);return dd<1?'hoy':`hace ${dd} día${dd===1?'':'s'}`}
+  const yy=Math.floor(mo/12),r=mo%12;
+  return 'hace '+(yy?`${yy} año${yy>1?'s':''}`:'')+(yy&&r?' y ':'')+(r?`${r} mes${r>1?'es':''}`:'');
+}
+const money=(c,v)=>c+' '+(Math.round(v*100)/100).toLocaleString('es-AR');
+function mList(){
+  const q=$('#q').value.trim().toLowerCase();
+  return [...M.entries()].map(([id,v])=>({id,...v})).filter(m=>!q||((m.nombre||'')+' '+(m.nota||'')).toLowerCase().includes(q))
+    .sort((a,b)=>(!a.nombre&&b.nombre?-1:!b.nombre&&a.nombre?1:(a.nombre||'').localeCompare(b.nombre||'','es')));
+}
+function mRender(){
+  const all=mList(),arr=all.filter(m=>mf==='todos'||(m.actividad||'activa')===mf);
+  $('#mfil').innerHTML=[['todos','Todos'],['activa','Activos'],['poca','Poca actividad'],['nada','Sin actividad']].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${mf===k}">${l} <small>${k==='todos'?all.length:all.filter(m=>(m.actividad||'activa')===k).length}</small></button>`).join('');
+  $('#mgrid').innerHTML=arr.map(m=>`<article class="mb" data-id="${esc(m.id)}">
+    <div class="mbh"><input class="mn" data-k="nombre" placeholder="Nombre" aria-label="Nombre"><button type="button" class="gh mx" data-del="1">Quitar</button></div>
+    <div class="mrow"><span class="ml">Actividad</span><div class="mact">${Object.keys(MA).map(a=>`<button type="button" class="${a}" data-a="${a}"><span class="dot"></span>${MB[a]}</button>`).join('')}</div></div>
+    <div class="mrow"><span class="ml">Paga por mes</span><div class="mpay"><select data-k="moneda" aria-label="Moneda"><option>USD</option><option>ARS</option></select><input type="number" inputmode="decimal" min="0" step="any" data-k="monto" placeholder="0" aria-label="Monto por mes"></div></div>
+    <div class="mrow"><span class="ml">Se unió</span><input type="date" data-k="desde" aria-label="Fecha en que se unió"><span class="mago"></span></div>
+    <textarea data-k="nota" rows="1" placeholder="Nota (opcional)" aria-label="Nota"></textarea>
+  </article>`).join('')||`<p class="bempty">${M.size?'No hay miembros con este filtro.':'Todavía no hay miembros. Tocá «+ Agregar miembro».'}</p>`;
+  mSync();
+}
+function mSync(){
+  for(const el of document.querySelectorAll('#mgrid .mb')){
+    const v=M.get(el.dataset.id)||{},a=v.actividad||'activa';
+    el.className='mb '+a;
+    for(const f of el.querySelectorAll('[data-k]')){
+      if(document.activeElement===f)continue;
+      const k=f.dataset.k;f.value=k==='moneda'?(v.moneda||'USD'):(v[k]??'');
+      if(f.tagName==='TEXTAREA')grow(f);
+    }
+    for(const b of el.querySelectorAll('[data-a]'))b.setAttribute('aria-pressed',String(b.dataset.a===a));
+    el.querySelector('.mago').textContent=ago(v.desde);
+  }
+  const all=[...M.values()],act=all.filter(m=>(m.actividad||'activa')==='activa').length;
+  const tot={};for(const m of all){const n=parseFloat(m.monto);if(n>0){const c=m.moneda||'USD';tot[c]=(tot[c]||0)+n}}
+  const t=Object.keys(tot).map(c=>money(c,tot[c])).join(' + ')||'—';
+  $('#mstat').innerHTML=`<div><b>${all.length}</b><span>miembros</span></div><div><b>${act}</b><span>activos</span></div><div><b>${esc(t)}</b><span>pagan por mes en total</span></div>`;
+}
+function mData(){
+  if(mode!=='miem')return;
+  const g=$('#mgrid'),f=g.contains(document.activeElement);
+  const shown=[...g.querySelectorAll('.mb')].map(e=>e.dataset.id).join(),want=mList().filter(m=>mf==='todos'||(m.actividad||'activa')===mf).map(m=>m.id).join();
+  if(shown!==want&&!f)mRender();else mSync();
+}
+function mqueue(id,patch,now){
+  if(!db){toast('Todavía no hay conexión.');return}
+  M.set(id,Object.assign({},M.get(id)||{},patch));mpend.add(id);
+  clearTimeout(mtim[id]);mtim[id]=setTimeout(()=>mflush(id),now?0:650);
+}
+async function mflush(id){
+  if(mbusy.has(id)||!mpend.has(id))return;
+  mpend.delete(id);mbusy.add(id);
+  const v=M.get(id)||{};
+  try{await db.doc('miembros/'+id).set({nombre:v.nombre||'',actividad:v.actividad||'activa',moneda:v.moneda||'USD',monto:v.monto??'',desde:v.desde||'',nota:v.nota||'',creado:v.creado||Date.now(),editado:Date.now(),editor:me})}
+  catch(e){toast('No se pudo guardar el miembro.')}
+  mbusy.delete(id);if(mpend.has(id))mflush(id);
+}
+$('#mgrid').addEventListener('input',e=>{
+  const el=e.target.closest('.mb'),k=e.target.dataset.k;if(!el||!k)return;
+  if(e.target.tagName==='TEXTAREA')grow(e.target);
+  let v=e.target.value;if(k==='monto')v=v===''?'':Number(v);
+  mqueue(el.dataset.id,{[k]:v},k==='moneda'||k==='desde');
+  if(k==='desde')el.querySelector('.mago').textContent=ago(v);
+  if(k==='monto'||k==='moneda')mSync();
+});
+$('#mgrid').addEventListener('click',async e=>{
+  const el=e.target.closest('.mb');if(!el)return;const id=el.dataset.id;
+  const a=e.target.closest('[data-a]');
+  if(a){mqueue(id,{actividad:a.dataset.a},true);mData();return}
+  const d=e.target.closest('[data-del]');
+  if(d){
+    if(!d.classList.contains('sure')){d.classList.add('sure');d.textContent='¿Quitar? Tocá de nuevo';setTimeout(()=>{d.classList.remove('sure');d.textContent='Quitar'},3500);return}
+    clearTimeout(mtim[id]);mpend.delete(id);
+    try{await db.doc('miembros/'+id).delete();M.delete(id);mRender();toast('Miembro quitado')}catch(x){toast('No se pudo quitar.')}
+  }
+});
+$('#mfil').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){mf=b.dataset.f;mRender()}});
+$('#madd').addEventListener('click',()=>{
+  if(!db){toast('Todavía no hay conexión.');return}
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),t=new Date();
+  const hoy=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+  M.set(id,{nombre:'',actividad:'activa',moneda:'USD',monto:'',desde:hoy,nota:'',creado:Date.now()});
+  mf='todos';mqueue(id,{},true);mRender();
+  const f=document.querySelector(`#mgrid [data-id="${id}"] .mn`);if(f)f.focus();
+});
+$('#mbtn').addEventListener('click',()=>{cur=null;view('miem')});
+$('#mback').addEventListener('click',()=>{cur=null;view('empty')});
+$('#q').addEventListener('input',()=>{if(mode==='miem')mRender()});
+
 const SUN='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></g></svg>';
 const MOON='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1z" fill="currentColor"/></svg>';
 function modo(m){
@@ -823,7 +961,7 @@ function login(msg,other){
 }
 function stopAll(){
   for(const u of subs)try{u()}catch(e){}
-  subs=[];notes.clear();V.clear();cur=null;home();
+  subs=[];notes.clear();V.clear();M.clear();cur=null;home();
 }
 try{
   firebase.initializeApp(FB);
@@ -923,6 +1061,12 @@ try{
       if(mode==='graph')gsync(true);
       if(mode==='board')board();
     },err=>{clearTimeout(lt);status('No se pudieron cargar las notas.')}));
+    subs.push(db.collection('miembros').onSnapshot(snap=>{
+      const seen=new Set();
+      for(const d of snap.docs){const id=d.id;seen.add(id);if(mpend.has(id)||mbusy.has(id))continue;M.set(id,{...d.data()})}
+      for(const k of [...M.keys()])if(!seen.has(k)&&!mpend.has(k)&&!mbusy.has(k))M.delete(k);
+      mData();
+    },()=>{if(mode==='miem')toast('No se pudo cargar la lista de miembros.')}));
     subs.push(db.collection('videos').onSnapshot(snap=>{
       const seen=new Set();
       for(const d of snap.docs){
