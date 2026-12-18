@@ -71,6 +71,7 @@ aside{background:var(--side);border-right:1px solid var(--line);display:flex;fle
   <button class="gh nav" id="bbtn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="6" height="8" rx="1.6"/><rect x="10" y="2" width="6" height="5" rx="1.6"/><rect x="2" y="12" width="6" height="4" rx="1.6"/><rect x="10" y="9" width="6" height="7" rx="1.6"/></g></svg>Tablero de notas</button>
   <button class="gh nav" id="gbtn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 5 9 9l5-5M9 9v5"/></g><g fill="currentColor"><circle cx="4" cy="5" r="2.2"/><circle cx="14" cy="4" r="2.2"/><circle cx="9" cy="9" r="2.6"/><circle cx="9" cy="14.5" r="2"/></g></svg>Red de notas</button>
   <button class="gh nav" id="cbtn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="3.5" width="14" height="12.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 7.5h14M6 2v3M12 2v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="6" cy="11" r="1.2" fill="currentColor"/><circle cx="9" cy="11" r="1.2" fill="currentColor"/><circle cx="12" cy="11" r="1.2" fill="currentColor"/></svg>Calendario de videos</button>
+  <button class="gh nav" id="fbtn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 3h14l-5 6.5V15l-4-1.6V9.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Embudos</button>
   <button class="gh nav" id="mbtn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="6.5" cy="6" r="2.6"/><path d="M1.8 15c.5-2.8 2.4-4.3 4.7-4.3s4.2 1.5 4.7 4.3"/><circle cx="12.6" cy="6.6" r="2.1"/><path d="M12.2 10.7c2 .1 3.5 1.4 4 3.8"/></g></svg>Miembros</button>
   <a class="gh nav" id="dbtn" href="https://drive.google.com/drive/folders/1DGJ3CL3GsSzzDRUOvA5quL4IgXN-I6H-" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6.2 2.5h5.6l4.7 8.2-2.8 4.8H4.3L1.5 10.7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.2 2.5l4.7 8.2h5.6M11.8 2.5 7.1 10.7 4.3 15.5M1.5 10.7h9.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Drive de videos<svg class="ext" width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M5 2H2v9h9V8M7.5 1.5h4v4M11.5 1.5 6 7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></a>
   <nav id="tree" aria-label="Notas"></nav>
@@ -149,6 +150,43 @@ main{height:100dvh;overflow:auto;position:relative}
 @media(max-width:760px){main{display:none}.open aside{display:none}.open main{display:block}.bk{display:inline-flex}#ed{padding:8px 18px 90px}#ti{font-size:24px}#empty h1{font-size:34px}}
 </style>
 <main id="main">
+  <section id="emb" hidden>
+    <style>
+    #emb{max-width:1100px;margin:0 auto;padding:14px 24px 90px}
+    .fbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+    .fbar select{font:600 15px/1 inherit;color:var(--ink);background:var(--side);border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-height:42px;max-width:100%;cursor:pointer}
+    #fname{display:block;width:100%;font:600 26px/1.2 var(--serif);border:0;background:none;outline:none;padding:4px 0;margin:4px 0 2px;color:var(--ink);resize:none;field-sizing:content;overflow:hidden}
+    #fname::placeholder{color:var(--mute)}
+    .fsub{color:var(--mute);font-size:14px;margin:0 0 18px}
+    .fwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+    .funnel{display:grid;gap:5px;max-width:620px;width:100%;margin:0 auto}
+    .fase{position:relative;border:0;cursor:pointer;color:#fff;font:inherit;text-align:center;min-height:70px;padding:12px var(--pi);display:grid;place-content:center;gap:2px;background:var(--fc);clip-path:polygon(var(--a) 0,calc(100% - var(--a)) 0,calc(100% - var(--b)) 100%,var(--b) 100%);transition:filter .15s}
+    .fase:hover{filter:brightness(1.12)}
+    .fase.sel{filter:brightness(1.25) saturate(1.1)}
+    .fase .fn{font-size:12.5px;font-weight:700;opacity:.85;letter-spacing:.02em}
+    .fase .ft{font:600 17px/1.25 var(--serif);overflow-wrap:anywhere}
+    .fase.vacia .ft{opacity:.7;font-style:italic}
+    .spout{width:14%;height:34px;margin:0 auto;background:color-mix(in srgb,#1450F5 35%,var(--side));border-radius:0 0 10px 10px}
+    .fadd{display:block;margin:12px auto 0;color:var(--acc);font-weight:600}
+    .fed{background:var(--side);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px;position:sticky;top:12px}
+    .fed .lh{margin:0}
+    #fti{display:block;width:100%;font:600 21px/1.25 var(--serif);border:0;background:none;outline:none;padding:0;resize:none;field-sizing:content;overflow:hidden;color:var(--ink)}
+    #fde{display:block;width:100%;min-height:30vh;font-size:16px;line-height:1.65;border:0;background:none;outline:none;padding:0;resize:none;field-sizing:content;color:var(--ink)}
+    #fti::placeholder,#fde::placeholder{color:var(--mute)}
+    .frow{display:flex;flex-wrap:wrap;gap:4px;border-top:1px solid var(--line);padding-top:8px}
+    .frow .x{margin-left:auto}
+    .frow .x.sure{background:var(--no);color:#fff}
+    .fdel{font-size:13px}
+    .fdel.sure{background:var(--no);color:#fff}
+    @media(max-width:760px){#emb{padding:8px 14px 90px}.fwrap{grid-template-columns:1fr}.fed{position:static}.fase{min-height:60px}.fase .ft{font-size:15px}#fname{font-size:22px}}
+    </style>
+    <div class="bhead">
+      <button class="gh bk" id="fback" type="button">‹ Notas</button>
+      <h2>Embudos</h2>
+      <button class="bnew" id="fnew" type="button">+ Nuevo embudo</button>
+    </div>
+    <div id="fbody"></div>
+  </section>
   <section id="miem" hidden>
     <style>
     #miem{max-width:1100px;margin:0 auto;padding:14px 24px 90px}
@@ -454,9 +492,10 @@ function fill(force){
 
 function view(v){
   mode=v;
-  $('#empty').hidden=v!=='empty';$('#board').hidden=v!=='board';$('#ed').hidden=v!=='ed';$('#gv').hidden=v!=='graph';$('#cal').hidden=v!=='cal';$('#miem').hidden=v!=='miem';
+  $('#empty').hidden=v!=='empty';$('#board').hidden=v!=='board';$('#ed').hidden=v!=='ed';$('#gv').hidden=v!=='graph';$('#cal').hidden=v!=='cal';$('#miem').hidden=v!=='miem';$('#emb').hidden=v!=='emb';
   document.body.classList.toggle('open',v!=='empty');
-  $('#gbtn').classList.toggle('on',v==='graph');$('#bbtn').classList.toggle('on',v==='board');$('#cbtn').classList.toggle('on',v==='cal');$('#mbtn').classList.toggle('on',v==='miem');
+  $('#gbtn').classList.toggle('on',v==='graph');$('#bbtn').classList.toggle('on',v==='board');$('#cbtn').classList.toggle('on',v==='cal');$('#mbtn').classList.toggle('on',v==='miem');$('#fbtn').classList.toggle('on',v==='emb');
+  if(v==='emb')fRender();
   if(v==='miem')mRender();
   if(v==='cal')calRender();
   if(v==='board')board();
@@ -840,6 +879,81 @@ $('#choy').addEventListener('click',()=>{calOff=0;calRender()});
 $('#cback').addEventListener('click',home);
 $('#cbtn').addEventListener('click',()=>{if(mode==='cal')home();else{cur=null;view('cal')}});
 
+/* Embudos */
+const FB_=new Map(),fpend=new Set(),fbusy=new Set(),ftim={};
+let fcur=null,fsel=null;
+const fid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const fList=()=>[...FB_.entries()].map(([id,v])=>({id,...v})).sort((a,b)=>(a.creado||0)-(b.creado||0));
+function fqueue(id,now){if(!db){toast('Todavía no hay conexión.');return}fpend.add(id);clearTimeout(ftim[id]);ftim[id]=setTimeout(()=>fflush(id),now?0:650)}
+async function fflush(id){
+  if(fbusy.has(id)||!fpend.has(id))return;fpend.delete(id);fbusy.add(id);
+  const v=FB_.get(id);
+  try{if(v)await db.doc('embudos/'+id).set({nombre:v.nombre||'',fases:(v.fases||[]).map(f=>({id:f.id,titulo:f.titulo||'',detalle:f.detalle||''})),creado:v.creado||Date.now(),editado:Date.now(),editor:me})}
+  catch(e){toast('No se pudo guardar el embudo.')}
+  fbusy.delete(id);if(fpend.has(id))fflush(id);
+}
+function fRender(){
+  const all=fList();
+  if(!all.length){$('#fbody').innerHTML='<p class="bempty">Todavía no hay embudos. Tocá «+ Nuevo embudo» para armar el paso a paso de un tema.</p>';return}
+  if(!fcur||!FB_.has(fcur))fcur=all[all.length-1].id;
+  const f=FB_.get(fcur),fs=f.fases||[];
+  if(fsel&&!fs.some(x=>x.id===fsel))fsel=null;
+  const n=Math.max(fs.length,1),step=Math.min(9,34/n);
+  const bands=fs.map((x,i)=>{
+    const a=(i*step).toFixed(2),b=((i+1)*step).toFixed(2),pct=Math.round(100-i*(55/Math.max(n-1,1)));
+    return `<button type="button" class="fase${x.id===fsel?' sel':''}${x.titulo?'':' vacia'}" data-p="${esc(x.id)}" style="--a:${a}%;--b:${b}%;--pi:calc(${b}% + 14px);--fc:color-mix(in srgb,#1450F5 ${pct}%,#0A1535)"><span class="fn">FASE ${i+1}</span><span class="ft">${esc(x.titulo||'Tocá para escribir esta fase')}</span></button>`;
+  }).join('');
+  const s=fs.find(x=>x.id===fsel),si=fs.indexOf(s);
+  $('#fbody').innerHTML=`<div class="fbar"><select id="fsel" aria-label="Elegir embudo">${all.map(e=>`<option value="${esc(e.id)}"${e.id===fcur?' selected':''}>${esc(e.nombre||'Embudo sin nombre')}</option>`).join('')}</select><button type="button" class="gh fdel" id="fdel">Eliminar embudo</button></div>
+  <textarea id="fname" rows="1" placeholder="Tema del embudo (ej.: cómo se suma alguien a la membresía)" aria-label="Tema del embudo"></textarea>
+  <p class="fsub">De lo general a lo concreto: cada fase decanta en la siguiente.</p>
+  <div class="fwrap"><div><div class="funnel">${bands}</div>${fs.length?'<div class="spout"></div>':''}<button type="button" class="gh fadd" id="fadd">+ Agregar fase</button></div>
+  <div class="fed">${s?`<p class="lh">Fase ${si+1} de ${fs.length}</p><textarea id="fti" rows="1" placeholder="Nombre de la fase" aria-label="Nombre de la fase"></textarea><textarea id="fde" placeholder="Qué pasa en esta fase, qué hace la persona, qué hacemos nosotros…" aria-label="Detalle de la fase"></textarea><div class="frow"><button type="button" class="gh" id="fup"${si===0?' disabled':''}>↑ Subir</button><button type="button" class="gh" id="fdn"${si===fs.length-1?' disabled':''}>↓ Bajar</button><button type="button" class="gh" id="fins">+ Fase debajo</button><button type="button" class="gh x" id="fx">Quitar fase</button></div>`:'<p class="lh">Tocá una franja del embudo para escribir esa fase.</p>'}</div></div>`;
+  $('#fname').value=f.nombre||'';grow($('#fname'));
+  if(s){$('#fti').value=s.titulo||'';$('#fde').value=s.detalle||'';grow($('#fti'));grow($('#fde'))}
+}
+function fSync(){
+  if(mode!=='emb')return;
+  const a=document.activeElement,inside=$('#fbody').contains(a)&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT');
+  if(!inside)fRender();
+}
+function fPatch(fn,now){const f=FB_.get(fcur);if(!f)return;fn(f);fqueue(fcur,now)}
+$('#fbody').addEventListener('change',e=>{if(e.target.id==='fsel'){fcur=e.target.value;fsel=null;fRender()}});
+$('#fbody').addEventListener('input',e=>{
+  const t=e.target;if(t.tagName==='TEXTAREA')grow(t);
+  if(t.id==='fname'){fPatch(f=>{f.nombre=t.value});const o=$('#fsel').selectedOptions[0];if(o)o.textContent=t.value||'Embudo sin nombre'}
+  if(t.id==='fti'||t.id==='fde'){
+    fPatch(f=>{const x=(f.fases||[]).find(y=>y.id===fsel);if(x)x[t.id==='fti'?'titulo':'detalle']=t.value});
+    if(t.id==='fti'){const b=document.querySelector(`.fase[data-p="${fsel}"]`);if(b){b.classList.toggle('vacia',!t.value);b.querySelector('.ft').textContent=t.value||'Tocá para escribir esta fase'}}
+  }
+});
+$('#fbody').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='fti'||e.target.id==='fname')){e.preventDefault();if(e.target.id==='fti')$('#fde').focus();else e.target.blur()}});
+$('#fbody').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const f=FB_.get(fcur);
+  if(b.dataset.p){fsel=b.dataset.p;fRender();const t=$('#fti');if(t){if(!wide())$('.fed').scrollIntoView({block:'start',behavior:'smooth'});t.focus()}return}
+  if(!f)return;
+  const fs=f.fases||(f.fases=[]),i=fs.findIndex(x=>x.id===fsel);
+  if(b.id==='fadd'||b.id==='fins'){const nf={id:fid(),titulo:'',detalle:''};if(b.id==='fins'&&i>=0)fs.splice(i+1,0,nf);else fs.push(nf);fsel=nf.id;fqueue(fcur,true);fRender();const t=$('#fti');if(t)t.focus();return}
+  if(b.id==='fup'&&i>0){[fs[i-1],fs[i]]=[fs[i],fs[i-1]];fqueue(fcur,true);fRender();return}
+  if(b.id==='fdn'&&i>=0&&i<fs.length-1){[fs[i+1],fs[i]]=[fs[i],fs[i+1]];fqueue(fcur,true);fRender();return}
+  if(b.id==='fx'&&i>=0){
+    if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='¿Quitar? Tocá de nuevo';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent='Quitar fase'}},3500);return}
+    fs.splice(i,1);fsel=null;fqueue(fcur,true);fRender();return}
+  if(b.id==='fdel'){
+    if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='¿Eliminar el embudo entero? Tocá de nuevo';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent='Eliminar embudo'}},3500);return}
+    const id=fcur;clearTimeout(ftim[id]);fpend.delete(id);
+    try{await db.doc('embudos/'+id).delete();FB_.delete(id);fcur=null;fsel=null;fRender();toast('Embudo eliminado')}catch(x){toast('No se pudo eliminar.')}
+  }
+});
+$('#fnew').addEventListener('click',()=>{
+  if(!db){toast('Todavía no hay conexión.');return}
+  const id=fid();FB_.set(id,{nombre:'',fases:[{id:fid(),titulo:'',detalle:''},{id:fid(),titulo:'',detalle:''},{id:fid(),titulo:'',detalle:''}],creado:Date.now()});
+  fcur=id;fsel=null;fqueue(id,true);fRender();const t=$('#fname');if(t)t.focus();
+});
+$('#fbtn').addEventListener('click',()=>{cur=null;view('emb')});
+$('#fback').addEventListener('click',()=>{cur=null;view('empty')});
+
 /* Miembros */
 const M=new Map(),mpend=new Set(),mbusy=new Set(),mtim={};
 const MA={activa:'Activa',poca:'Poca actividad',nada:'Sin actividad'},MB={activa:'Activa',poca:'Poca',nada:'Sin actividad'};
@@ -961,7 +1075,7 @@ function login(msg,other){
 }
 function stopAll(){
   for(const u of subs)try{u()}catch(e){}
-  subs=[];notes.clear();V.clear();M.clear();cur=null;home();
+  subs=[];notes.clear();V.clear();M.clear();FB_.clear();cur=null;home();
 }
 try{
   firebase.initializeApp(FB);
@@ -1061,6 +1175,12 @@ try{
       if(mode==='graph')gsync(true);
       if(mode==='board')board();
     },err=>{clearTimeout(lt);status('No se pudieron cargar las notas.')}));
+    subs.push(db.collection('embudos').onSnapshot(snap=>{
+      const seen=new Set();
+      for(const d of snap.docs){const id=d.id;seen.add(id);if(fpend.has(id)||fbusy.has(id))continue;FB_.set(id,JSON.parse(JSON.stringify(d.data())))}
+      for(const k of [...FB_.keys()])if(!seen.has(k)&&!fpend.has(k)&&!fbusy.has(k))FB_.delete(k);
+      fSync();
+    },()=>{if(mode==='emb')toast('No se pudieron cargar los embudos.')}));
     subs.push(db.collection('miembros').onSnapshot(snap=>{
       const seen=new Set();
       for(const d of snap.docs){const id=d.id;seen.add(id);if(mpend.has(id)||mbusy.has(id))continue;M.set(id,{...d.data()})}
