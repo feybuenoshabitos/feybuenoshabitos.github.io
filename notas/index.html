@@ -328,6 +328,28 @@ main{height:100dvh;overflow:auto;position:relative}
     .vs textarea{flex:1;display:block;border:0;background:none;font-size:16px;line-height:1.45;resize:none;outline:none;padding:6px 0;field-sizing:content;min-height:36px;overflow:hidden}
     .vs textarea::placeholder{color:var(--mute)}
     .vs.subido textarea{color:var(--mute)}
+    .cview{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-left:auto}
+    .cview button{border:0;background:none;color:var(--mute);min-width:46px;min-height:42px;display:grid;place-items:center;cursor:pointer}
+    .cview button[aria-pressed=true]{background:var(--sel);color:var(--ink)}
+    .vday{flex:none;font-size:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 10px;min-height:36px;cursor:pointer}
+    .vday.vacio{color:var(--mute)}
+    #cmonth{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--side)}
+    .mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+    .mh{font-size:13px;font-weight:700;text-align:center;padding:9px 2px;border-bottom:1px solid var(--line);color:var(--ink)}
+    .mc{min-height:112px;padding:7px 6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px;background:var(--bg)}
+    .mc:nth-child(7n){border-right:0}
+    .mc.out{background:var(--side)}.mc.out .md{color:var(--mute)}
+    .md{font-size:13px;font-weight:600;align-self:flex-start;min-width:24px;height:24px;display:grid;place-items:center;border-radius:999px;padding:0 6px}
+    .mc.hoy .md{background:#1450F5;color:#fff}
+    .mchip{display:flex;align-items:center;gap:5px;width:100%;border:0;border-radius:6px;padding:3px 6px;font-size:13px;font-weight:600;text-align:left;cursor:pointer;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ink);min-height:26px}
+    .mchip .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .mchip .nb{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;background:var(--c);color:#fff}
+    .mchip.idea{--c:#8A90A6}.mchip.grabado{--c:#3B6DF8}.mchip.subido{--c:#1FC17A}
+    .mun{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 10px;border-bottom:1px solid var(--line);background:var(--side);font-size:13px;color:var(--mute)}
+    .mun .mchip{width:auto;max-width:280px}
+    .mleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:10px 2px 0}
+    .mleg span{display:inline-flex;align-items:center;gap:6px}.mleg i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+    @media(max-width:760px){.mc{min-height:76px;padding:5px 3px}.mchip{padding:2px;justify-content:center}.mchip .tx{display:none}.mun .mchip .tx{display:block}.mh{font-size:12.5px}.vs{flex-wrap:wrap}.vs textarea{flex-basis:calc(100% - 40px)}.vday{margin-left:38px}.cview{order:4;margin-left:auto}}
     .vst{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;font-size:13px;font-weight:600;padding:6px 12px;min-height:36px;cursor:pointer;white-space:nowrap;color:var(--mute)}
     .vs.grabado .vst{border-color:var(--acc);color:var(--acc)}
     .vs.subido .vst{border-color:var(--si);background:color-mix(in srgb,var(--si) 18%,var(--bg));color:var(--ink)}
@@ -340,9 +362,11 @@ main{height:100dvh;overflow:auto;position:relative}
       <h2>Calendario de videos</h2>
       <div class="cnav"><button class="gh" id="cprev" type="button" aria-label="Mes anterior">‹</button><select id="cmes" aria-label="Elegir mes"></select><button class="gh" id="cnext" type="button" aria-label="Mes siguiente">›</button></div>
       <button class="gh" id="choy" type="button">Hoy</button>
+      <div class="cview" role="group" aria-label="Vista"><button type="button" data-cv="semanas" aria-label="Ver por semanas"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 4.5h9M6 9h9M6 13.5h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="3" cy="4.5" r="1" fill="currentColor"/><circle cx="3" cy="9" r="1" fill="currentColor"/><circle cx="3" cy="13.5" r="1" fill="currentColor"/></svg></button><button type="button" data-cv="mes" aria-label="Ver calendario del mes"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="3.5" width="14" height="12.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 7.5h14M6 2v3M12 2v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button></div>
     </div>
     <p class="csub">Las semanas del mes elegido, cada una arranca el lunes. 4 videos por semana. Escribí el tema y tocá el estado para avanzarlo: Por grabar → Grabado → Subido.</p>
     <div id="cgrid"></div>
+    <div id="cmonth" hidden></div>
   </section>
 </main>
 </div>
@@ -817,20 +841,51 @@ function slots(wk){let n=4;for(const v of V.values())if(v.semana===wk&&v.n>n)n=v
 function calRender(){
   const ws=calWeeks(),today=wkey(mon(new Date()));
   calMeses();
+  $('#cgrid').hidden=calView==='mes';$('#cmonth').hidden=calView!=='mes';
+  for(const b of document.querySelectorAll('.cview [data-cv]'))b.setAttribute('aria-pressed',String(b.dataset.cv===calView));
+  $('.csub').textContent=calView==='mes'?'Los videos de cada semana del mes. Para ponerle día a un video, elegilo en la vista por semanas; los que no tienen día aparecen debajo de su semana.':'Las semanas del mes elegido, cada una arranca el lunes. 4 videos por semana. Escribí el tema, elegí el día si ya lo saben y tocá el estado para avanzarlo: Por grabar → Grabado → Subido.';
   $('#cgrid').innerHTML=ws.map((d,i)=>{
     const k=wkey(d),n=slots(k);
-    let li='';for(let j=1;j<=n;j++)li+=`<li class="vs" data-k="${k}_${j}"><span class="vn">${j}</span><textarea rows="1" placeholder="Tema del video ${j}" aria-label="Tema del video ${j}"></textarea><button type="button" class="vst" data-s="1"></button>${j>4?'<button type="button" class="gh vx" data-x="1" aria-label="Quitar este video">×</button>':''}</li>`;
+    const dias=[0,1,2,3,4,5,6].map(x=>{const dd=plus(d,x);return `<option value="${wkey(dd)}">${dd.toLocaleDateString('es-AR',{weekday:'short'}).replace('.','')} ${dd.getDate()}</option>`}).join('');
+    let li='';for(let j=1;j<=n;j++)li+=`<li class="vs" data-k="${k}_${j}"><span class="vn">${j}</span><textarea rows="1" placeholder="Tema del video ${j}" aria-label="Tema del video ${j}"></textarea><select class="vday" data-d="1" aria-label="Día del video ${j}"><option value="">Día</option>${dias}</select><button type="button" class="vst" data-s="1"></button>${j>4?'<button type="button" class="gh vx" data-x="1" aria-label="Quitar este video">×</button>':''}</li>`;
     const tag=k===today?'<span class="tag">Esta semana</span>':'';
     return `<section class="wk${k===today?' now':''}" data-w="${k}" data-n="${n}"><div class="wh"><div><b>Semana ${i+1}${tag}</b></div><div class="prog"><span data-p></span><div class="pb" data-pb></div></div></div><ol>${li}</ol><button type="button" class="gh addv" data-add="${k}">+ Agregar otro video</button></section>`;
   }).join('');
   calSync();
 }
+let calView='semanas';try{calView=localStorage.getItem('fbh-cview')||'semanas'}catch(e){}
+function monthRender(){
+  const ws=calWeeks(),m=mesBase().getMonth(),hoy=wkey(new Date());
+  const chip=(k,v)=>`<button type="button" class="mchip ${v.estado||'idea'}" data-go="${esc(k)}" title="${esc((v.n||'')+' · '+(v.tema||''))}"><span class="nb">${esc(v.n)}</span><span class="tx">${esc(v.tema||'')}</span></button>`;
+  let h=['lun','mar','mié','jue','vie','sáb','dom'].map(x=>`<div class="mh">${x}</div>`).join('');
+  for(const d of ws){
+    const wk=wkey(d),vids=[...V.entries()].filter(([k,v])=>v.semana===wk&&(v.tema||'').trim()).sort((a,b)=>a[1].n-b[1].n);
+    const keys=[0,1,2,3,4,5,6].map(i=>wkey(plus(d,i)));
+    for(let i=0;i<7;i++){
+      const dd=plus(d,i),k=keys[i];
+      h+=`<div class="mc${dd.getMonth()!==m?' out':''}${k===hoy?' hoy':''}"><span class="md">${dd.getDate()}</span>${vids.filter(([,v])=>v.dia===k).map(([kk,v])=>chip(kk,v)).join('')}</div>`;
+    }
+    const sin=vids.filter(([,v])=>!keys.includes(v.dia));
+    if(sin.length)h+=`<div class="mun">Sin día:${sin.map(([kk,v])=>chip(kk,v)).join('')}</div>`;
+  }
+  $('#cmonth').innerHTML=`<div class="mg">${h}</div>`;
+  if(!$('.mleg'))$('#cmonth').insertAdjacentHTML('afterend','<div class="mleg"><span class="idea" style="--c:#8A90A6"><i></i>Por grabar</span><span style="--c:#3B6DF8"><i></i>Grabado</span><span style="--c:#1FC17A"><i></i>Subido</span><span>Tocá un video para editarlo</span></div>');
+  $('.mleg').hidden=calView!=='mes';
+}
+$('.cview').addEventListener('click',e=>{const b=e.target.closest('[data-cv]');if(!b)return;calView=b.dataset.cv;try{localStorage.setItem('fbh-cview',calView)}catch(x){}calRender()});
+$('#cmonth').addEventListener('click',e=>{
+  const c=e.target.closest('[data-go]');if(!c)return;
+  calView='semanas';try{localStorage.setItem('fbh-cview',calView)}catch(x){}calRender();
+  const li=document.querySelector(`#cgrid [data-k="${c.dataset.go}"]`);if(li){li.scrollIntoView({block:'center'});const t=li.querySelector('textarea');t.focus()}
+});
 function calSync(){
+  if(calView==='mes')monthRender();
   for(const li of document.querySelectorAll('#cgrid .vs')){
     const v=V.get(li.dataset.k)||{},e=v.estado||'idea',ta=li.querySelector('textarea');
     if(document.activeElement!==ta)ta.value=v.tema||'';
     grow(ta);
     li.className='vs '+e;
+    const sd=li.querySelector('.vday');if(document.activeElement!==sd){sd.value=v.dia||'';if(sd.value!==(v.dia||''))sd.value=''}sd.classList.toggle('vacio',!sd.value);
     const b=li.querySelector('.vst');b.textContent=VS[e];b.setAttribute('aria-label',`Estado: ${VS[e]}. Tocar para cambiar`);
   }
   for(const w of document.querySelectorAll('#cgrid .wk')){
@@ -855,10 +910,11 @@ async function vflush(k){
   if(vbusy.has(k)||!vpend.has(k))return;
   vpend.delete(k);vbusy.add(k);
   const v=V.get(k),t=Date.now();
-  try{await db.doc('videos/'+k).set({semana:v.semana,n:v.n,tema:v.tema||'',estado:v.estado||'idea',editado:t,editor:me})}
+  try{await db.doc('videos/'+k).set({semana:v.semana,n:v.n,tema:v.tema||'',estado:v.estado||'idea',dia:v.dia||'',editado:t,editor:me})}
   catch(e){toast(ro?'No tenés permiso para editar.':'No se pudo guardar el video.')}
   vbusy.delete(k);if(vpend.has(k))vflush(k);
 }
+$('#cgrid').addEventListener('change',e=>{if(e.target.classList.contains('vday')){const li=e.target.closest('.vs');vqueue(li.dataset.k,{dia:e.target.value},true);e.target.classList.toggle('vacio',!e.target.value)}});
 $('#cgrid').addEventListener('input',e=>{const li=e.target.closest('.vs');if(li&&e.target.tagName==='TEXTAREA'){grow(e.target);vqueue(li.dataset.k,{tema:e.target.value})}});
 $('#cgrid').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='TEXTAREA'){e.preventDefault();const n=e.target.closest('.vs').nextElementSibling;if(n)n.querySelector('textarea').focus();else e.target.blur()}});
 $('#cgrid').addEventListener('click',async e=>{
