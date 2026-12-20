@@ -135,7 +135,7 @@ section h2{text-wrap:balance}
 .hero .titulo{font-size:clamp(2.35rem,10vw,3.6rem);letter-spacing:-.01em;line-height:1.02;max-width:15ch;margin:0 auto;color:var(--tinta)}
 .hero .titulo em{font-style:italic}
 .hero .lead{max-width:40ch;margin:24px auto 0;font-size:1.16rem;line-height:1.55;color:#2F3A5C;text-wrap:balance}
-.cta-h{margin-top:32px}
+.cta-h{margin-top:32px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .stats{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:22px 12px;max-width:820px;margin:44px auto 0;padding:22px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
 .stats li{display:flex;flex-direction:column;align-items:center;gap:6px}
 .stats b{font:500 clamp(2rem,8vw,2.6rem)/1 var(--serif);color:var(--tinta);font-variant-numeric:lining-nums tabular-nums}
@@ -213,6 +213,14 @@ section h2{text-wrap:balance}
 .pcard-dest .precio-n small,.pcard-dest .pcard-todo{color:rgba(255,255,255,.7)}
 .pcard-dest .pcard-lista li{border-color:rgba(255,255,255,.12)}
 .pcard-tag{font:italic 600 1.3rem/1.2 var(--serif);color:#c4d8eb;margin:-2px 0 10px}
+.pcard-pros{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pcard-pros li{font-size:.84rem;font-weight:700;color:#fff;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(196,216,235,.35);border-radius:999px;padding:7px 12px}
+.pcard-ahorro{align-self:flex-start;font:800 .78rem/1 var(--sans);color:#06301A;background:#CFF5DE;border-radius:999px;padding:7px 11px;margin:0 0 14px}
+.pcard:not(.pcard-dest) .pcard-tag{color:var(--azul)}
+.pcard-dest .pcard-sello{font-size:.86rem}
+.planes-10{display:flex;align-items:center;justify-content:center;gap:8px;margin:34px auto 0;font-size:.95rem;font-weight:600;color:rgba(255,255,255,.88)}
+.planes-10 svg{color:#FF8A9A;flex:none}
+.btn-borde{background:#fff;color:var(--azul);box-shadow:inset 0 0 0 1.5px var(--azul)}
 .pcard-sello{position:absolute;top:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:7px;background:#c4d8eb;color:var(--tinta);font:800 .9rem/1 var(--sans);letter-spacing:.01em;padding:10px 18px;border-radius:999px;box-shadow:0 10px 24px -10px rgba(10,21,53,.6)}
 .pcard-sello svg{flex:none}
 html[data-sec="azul"] main .pcard .btn-azul{background:var(--azul);color:#fff}
@@ -313,6 +321,7 @@ html[data-sec="azul"] main .pcard .btn-azul{background:var(--azul);color:#fff}
 .bar .btn-donar:hover{box-shadow:inset 0 0 0 1.5px var(--fg)}
 .bar .btn{white-space:nowrap}
 @media (max-width:480px){.bar-acc{gap:6px}.bar .btn{min-height:38px;padding:0 13px;font-size:.82rem}.bar .btn-donar{padding:0 11px}.bar .marca{font-size:1.05rem}}
+@media (max-width:480px){.cta-h .btn-wa{font-size:.88rem;padding:0 16px;gap:8px}}
 @media (max-width:360px){.bar .marca{font-size:.92rem}.bar .btn{padding:0 11px;font-size:.78rem}.bar .btn-donar{padding:0 9px}}
 footer{background:var(--tinta);color:rgba(255,255,255,.72);padding:44px 0 calc(44px + env(safe-area-inset-bottom));font-size:.92rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:center}
@@ -420,12 +429,13 @@ html[data-sec="azul"] main .btn-azul{background:#fff;color:var(--azul);box-shado
       <h1 class="titulo" id="titulo" data-split>Poné en acción la fe y transformá tu manera de vivir</h1>
       <p class="lead">Un espacio para nutrir tu relación con Dios, adoptar hábitos que generen cambios y aprender a practicar su Palabra todos los días. Con clases en vivo, herramientas prácticas y una comunidad que camina en la misma dirección.</p>
       <div class="cta-h">
-        <a class="btn btn-azul" href="#dentro" data-ir="#dentro">Quiero conocer la membresía</a>
+        <a class="btn btn-azul btn-wa" href="https://api.whatsapp.com/send?phone=541124575202&amp;text=Hola!%20Quiero%20info%20sobre%20la%20membres%C3%ADa..." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.84 9.84 0 0 0 12.04 2zm5.8 14.06c-.24.68-1.43 1.32-1.97 1.37-.5.05-1.13.07-1.83-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.83-4.2-4.98-4.4-.14-.19-1.19-1.58-1.19-3.02s.75-2.14 1.02-2.44c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.01.9 2.16.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.5-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.92-1.13.19-.29.38-.24.65-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>Empezar a probar el mes por WhatsApp</a>
+        <a class="btn btn-borde" href="#planes" data-ir="#planes">Ver planes</a>
       </div>
       <ul class="stats" aria-label="La membresía en números">
         <li><b data-n="2">2</b><span>VIVOS POR SEMANA</span></li>
         <li><b data-n="100" data-suf="%">100%</b><span>CLASES GRABADAS</span></li>
-        <li><b>1:1</b><span>SESIONES CON MICA</span></li>
+        <li><b data-n="0">0</b><span>MESES DE PERMANENCIA</span></li>
         <li><b data-n="3">3</b><span>PLANES PARA ELEGIR</span></li>
       </ul>
     </div>
@@ -489,109 +499,6 @@ html[data-sec="azul"] main .btn-azul{background:#fff;color:var(--azul);box-shado
     </div>
   </section>
 
-  <!-- 5. Planes -->
-  <section class="planes" data-sec="azul" id="planes" aria-labelledby="t-planes">
-    <div class="wrap">
-      <h2 id="t-planes" class="scrub">Elegí tu plan</h2>
-      <p class="planes-sub" data-rev>Contamos con tres modalidades de participación según tus necesidades actuales.</p>
-      <div class="planes-grid" id="planes-grid">
-        <article class="pcard">
-          <p class="pcard-plan">PLAN MENSUAL</p>
-          <p class="precio-n"><span data-cuenta data-de="35" data-a="39">USD 39</span><small>/ mes</small></p>
-          <p class="pcard-desc">Para aprender y aplicar por tu cuenta.</p>
-          <p class="pcard-todo">Incluye:</p>
-          <ul class="pcard-lista">
-            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Clase en vivo los domingos a las 11:00 h (Argentina)</span></li>
-            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Todas las clases anteriores grabadas</span></li>
-            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Módulos prácticos</span></li>
-          </ul>
-          <a class="btn btn-azul pcard-btn" href="https://api.whatsapp.com/send?phone=541124575202&amp;text=Hola!%20Quiero%20info%20sobre%20la%20membres%C3%ADa..." target="_blank" rel="noopener">Quiero el plan Mensual</a>
-        </article>
-        <article class="pcard pcard-dest">
-          <span class="pcard-sello"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>El más elegido</span>
-          <p class="pcard-plan">PLAN 6 MESES</p>
-          <p class="precio-n"><span data-cuenta data-de="179" data-a="199">USD 199</span></p>
-          <p class="pcard-tag">Transformación real</p>
-          <p class="pcard-desc">Para lograr un cambio profundo que se sostenga en el tiempo.</p>
-          <p class="pcard-todo">Incluye:</p>
-          <ul class="pcard-lista">
-            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Clase en vivo los domingos a las 11:00 h (Argentina)</span></li>
-            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Todas las clases anteriores grabadas</span></li>
-            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Módulos prácticos</span></li>
-            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Sesión grupal en vivo los miércoles 16:00 h (Argentina)</span></li>
-            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Comunidad exclusiva en WhatsApp por 6 meses</span></li>
-          </ul>
-          <a class="btn btn-oro pcard-btn" href="https://api.whatsapp.com/send?phone=541124575202&amp;text=Hola!%20Quiero%20info%20sobre%20la%20membres%C3%ADa..." target="_blank" rel="noopener">Quiero el plan 6 meses</a>
-        </article>
-        <article class="pcard">
-          <p class="pcard-plan">PLAN ANUAL</p>
-          <p class="precio-n"><span data-cuenta data-de="350" data-a="390">USD 390</span></p>
-          <p class="pcard-desc">Para quienes buscan un acompañamiento 100% personalizado.</p>
-          <p class="pcard-todo">Incluye:</p>
-          <ul class="pcard-lista">
-            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Clase en vivo los domingos a las 11:00 h (Argentina)</span></li>
-            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Todas las clases anteriores grabadas</span></li>
-            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Módulos prácticos</span></li>
-            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Sesión grupal en vivo los miércoles 16:00 h (Argentina)</span></li>
-            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Comunidad exclusiva en WhatsApp por 12 meses</span></li>
-            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>4 sesiones 1:1 con Mica</span></li>
-            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Acompañamiento personalizado</span></li>
-          </ul>
-          <a class="btn btn-azul pcard-btn" href="https://api.whatsapp.com/send?phone=541124575202&amp;text=Hola!%20Quiero%20info%20sobre%20la%20membres%C3%ADa..." target="_blank" rel="noopener">Quiero el plan Anual</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5b. Donaciones -->
-  <section class="don" data-sec="papel" id="donaciones" aria-labelledby="t-don">
-    <div class="wrap don-grid">
-      <div class="don-izq">
-        <h2 id="t-don" class="scrub">Donaciones</h2>
-        <p class="don-lead" data-rev>Creemos que la fe también se acciona ayudando a quienes más lo necesitan.</p>
-        <p class="don-txt" data-rev>Por eso, el <strong>10% de cada membresía</strong> se destina a comprar alimentos, ropa, agua y colaborar con fundaciones y causas benéficas.</p>
-        <div class="don-diez" data-rev aria-hidden="true">
-          <b>10%</b>
-          <div class="don-chips"><span>Alimentos</span><span>Ropa</span><span>Agua</span><span>Fundaciones</span></div>
-        </div>
-      </div>
-      <div class="don-caja" data-rev>
-        <h3>También, podés colaborar sin ser parte de la membresía:</h3>
-        <div class="don-op">
-          <span class="don-pais">ARGENTINA</span>
-          <div class="don-alias">
-            <div><small>Alias</small><code id="alias">febuenoshabitos</code></div>
-            <button type="button" class="btn btn-borde btn-sm" id="copiar-alias">Copiar alias</button>
-          </div>
-        </div>
-        <div class="don-op">
-          <span class="don-pais">OTROS PAÍSES</span>
-          <a class="btn btn-paypal" href="https://paypal.me/MicaelaRebored" target="_blank" rel="noopener">Donar por PayPal</a>
-        </div>
-        <p class="don-gracias">Cada aporte nos ayuda a llegar a más personas. Gracias por contribuir!</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. No sabés qué plan elegir -->
-  <section class="duda" data-sec="lila" aria-labelledby="t-duda">
-    <div class="wrap">
-      <div class="duda-caja" data-rev>
-        <div class="duda-izq">
-          <p class="kicker">Te ayudamos a decidir.</p>
-          <h2 id="t-duda">No sabés qué plan elegir?</h2>
-          <p class="duda-txt">Queremos conocer más sobre vos, qué estás buscando y qué tipo de acompañamiento necesitás.</p>
-          <a class="btn btn-verde btn-wa" data-wa="Hola! Quiero info sobre la membresía..." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.84 9.84 0 0 0 12.04 2zm5.8 14.06c-.24.68-1.43 1.32-1.97 1.37-.5.05-1.13.07-1.83-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.83-4.2-4.98-4.4-.14-.19-1.19-1.58-1.19-3.02s.75-2.14 1.02-2.44c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.01.9 2.16.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.5-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.92-1.13.19-.29.38-.24.65-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>Hablar por WhatsApp</a>
-        </div>
-        <ol class="duda-pasos">
-          <li data-rev style="--i:1"><span class="dp-n">1</span><div><b>Escribinos.</b><span>Hay una persona del otro lado dispuesta a ayudarte.</span></div></li>
-          <li data-rev style="--i:3"><span class="dp-n">2</span><div><b>Te hacemos algunas preguntas</b><span>para entender tu situación.</span></div></li>
-          <li data-rev style="--i:5"><span class="dp-n">3</span><div><b>Te orientamos</b><span>hacia el plan que mejor se adapte a vos.</span></div></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
   <!-- 7. Comunidad y Mica -->
   <section class="bio" data-sec="papel" id="mica" aria-labelledby="t-mica">
     <div class="wrap bio-grid">
@@ -624,6 +531,83 @@ html[data-sec="azul"] main .btn-azul{background:#fff;color:var(--azul);box-shado
     </div>
   </section>
 
+  <!-- 5. Planes -->
+  <section class="planes" data-sec="azul" id="planes" aria-labelledby="t-planes">
+    <div class="wrap">
+      <h2 id="t-planes" class="scrub">Elegí tu plan</h2>
+      <p class="planes-sub" data-rev>Contamos con tres modalidades de participación según tus necesidades actuales. Empezá con el mensual y, si querés sostener el proceso a largo plazo, los planes de 6 meses y anual te hacen ahorrar.</p>
+      <div class="planes-grid" id="planes-grid">
+        <article class="pcard pcard-dest">
+          <span class="pcard-sello">Empezá por acá · Sin permanencia</span>
+          <p class="pcard-plan">PLAN MENSUAL</p>
+          <p class="precio-n"><span data-cuenta data-de="35" data-a="39">USD 39</span><small>/ mes</small></p>
+          <ul class="pcard-pros"><li>Cancelás cuando quieras</li><li>Sin mínimo de permanencia</li></ul>
+          <p class="pcard-desc">Ideal para probar el espacio, asistir a la clase en vivo de los domingos y conocer la dinámica.</p>
+          <p class="pcard-todo">Incluye:</p>
+          <ul class="pcard-lista">
+            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Clase en vivo los domingos a las 11:00 h (Argentina)</span></li>
+            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Todas las clases anteriores grabadas</span></li>
+            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Módulos prácticos</span></li>
+          </ul>
+          <a class="btn btn-oro pcard-btn" href="https://api.whatsapp.com/send?phone=541124575202&amp;text=Hola!%20Quiero%20info%20sobre%20la%20membres%C3%ADa..." target="_blank" rel="noopener">Quiero el plan Mensual</a>
+        </article>
+        <article class="pcard pcard-largo">
+          <span class="pcard-ahorro">Ahorrás USD 35 frente al mensual</span>
+          <p class="pcard-plan">PLAN 6 MESES</p>
+          <p class="precio-n"><span data-cuenta data-de="179" data-a="199">USD 199</span></p>
+          <p class="pcard-tag">Transformación real</p>
+          <p class="pcard-desc">Para lograr un cambio profundo que se sostenga en el tiempo.</p>
+          <p class="pcard-todo">Incluye:</p>
+          <ul class="pcard-lista">
+            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Clase en vivo los domingos a las 11:00 h (Argentina)</span></li>
+            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Todas las clases anteriores grabadas</span></li>
+            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Módulos prácticos</span></li>
+            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Sesión grupal en vivo los miércoles 16:00 h (Argentina)</span></li>
+            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Comunidad exclusiva en WhatsApp por 6 meses</span></li>
+          </ul>
+          <a class="btn btn-azul pcard-btn" href="https://api.whatsapp.com/send?phone=541124575202&amp;text=Hola!%20Quiero%20info%20sobre%20la%20membres%C3%ADa..." target="_blank" rel="noopener">Quiero el plan 6 meses</a>
+        </article>
+        <article class="pcard pcard-largo">
+          <span class="pcard-ahorro">Ahorrás USD 78 frente al mensual</span>
+          <p class="pcard-plan">PLAN ANUAL</p>
+          <p class="precio-n"><span data-cuenta data-de="350" data-a="390">USD 390</span></p>
+          <p class="pcard-desc">Para quienes ya son parte y quieren sostener su proceso todo el año con 4 sesiones 1:1 de seguimiento con Mica.</p>
+          <p class="pcard-todo">Incluye:</p>
+          <ul class="pcard-lista">
+            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Clase en vivo los domingos a las 11:00 h (Argentina)</span></li>
+            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Todas las clases anteriores grabadas</span></li>
+            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Módulos prácticos</span></li>
+            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Sesión grupal en vivo los miércoles 16:00 h (Argentina)</span></li>
+            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Comunidad exclusiva en WhatsApp por 12 meses</span></li>
+            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>4 sesiones 1:1 con Mica</span></li>
+            <li><span class="tilde"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3L11.5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Acompañamiento personalizado</span></li>
+          </ul>
+          <a class="btn btn-azul pcard-btn" href="https://api.whatsapp.com/send?phone=541124575202&amp;text=Hola!%20Quiero%20info%20sobre%20la%20membres%C3%ADa..." target="_blank" rel="noopener">Quiero el plan Anual</a>
+        </article>
+      </div>
+      <p class="planes-10" data-rev><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>El 10% de cada membresía se destina a alimentos, ropa y agua.</p>
+    </div>
+  </section>
+
+  <!-- 6. No sabés qué plan elegir -->
+  <section class="duda" data-sec="lila" aria-labelledby="t-duda">
+    <div class="wrap">
+      <div class="duda-caja" data-rev>
+        <div class="duda-izq">
+          <p class="kicker">Te ayudamos a decidir.</p>
+          <h2 id="t-duda">No sabés qué plan elegir?</h2>
+          <p class="duda-txt">Queremos conocer más sobre vos, qué estás buscando y qué tipo de acompañamiento necesitás.</p>
+          <a class="btn btn-verde btn-wa" data-wa="Hola! Quiero info sobre la membresía..." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.84 9.84 0 0 0 12.04 2zm5.8 14.06c-.24.68-1.43 1.32-1.97 1.37-.5.05-1.13.07-1.83-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.83-4.2-4.98-4.4-.14-.19-1.19-1.58-1.19-3.02s.75-2.14 1.02-2.44c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.01.9 2.16.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.5-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.92-1.13.19-.29.38-.24.65-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>Hablar por WhatsApp</a>
+        </div>
+        <ol class="duda-pasos">
+          <li data-rev style="--i:1"><span class="dp-n">1</span><div><b>Escribinos.</b><span>Hay una persona del otro lado dispuesta a ayudarte.</span></div></li>
+          <li data-rev style="--i:3"><span class="dp-n">2</span><div><b>Te hacemos algunas preguntas</b><span>para entender tu situación.</span></div></li>
+          <li data-rev style="--i:5"><span class="dp-n">3</span><div><b>Te orientamos</b><span>hacia el plan que mejor se adapte a vos.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <!-- 9. Preguntas frecuentes -->
   <section class="faq" data-sec="papel" id="preguntas" aria-labelledby="t-faq">
     <div class="wrap">
@@ -631,10 +615,40 @@ html[data-sec="azul"] main .btn-azul{background:#fff;color:var(--azul);box-shado
       <div class="faq-lista" data-rev>
         <details class="faq-it"><summary>Necesito tener conocimientos bíblicos?</summary><div class="faq-r"><p>No. Podés venir como estás hoy y te vamos a ayudar a avanzar a tu propio ritmo.</p></div></details>
         <details class="faq-it"><summary>Las clases quedan grabadas?</summary><div class="faq-r"><p>Sí. Todas las clases quedan grabadas y disponibles instantáneamente.</p></div></details>
-        <details class="faq-it"><summary>Qué diferencia hay entre los planes?</summary><div class="faq-r"><p>Mensual es autodidacta: incluye la clase en vivo de los domingos, todas las clases anteriores grabadas y los módulos prácticos. Seis Meses suma la sesión grupal en vivo de los miércoles y la comunidad exclusiva en WhatsApp por 6 meses. Anual extiende la comunidad a 12 meses e incorpora cuatro sesiones 1:1 con Mica y acompañamiento personalizado.</p></div></details>
+        <details class="faq-it"><summary>Qué diferencia hay entre los planes?</summary><div class="faq-r"><p>Mensual es la forma de empezar: incluye la clase en vivo de los domingos, todas las clases anteriores grabadas y los módulos prácticos, y cancelás cuando quieras. Seis Meses suma la sesión grupal en vivo de los miércoles y la comunidad exclusiva en WhatsApp por 6 meses. Anual extiende la comunidad a 12 meses e incorpora cuatro sesiones 1:1 de seguimiento con Mica.</p></div></details>
         <details class="faq-it"><summary>Cómo ingreso a la membresía?</summary><div class="faq-r"><p>El primer paso es escribirnos por WhatsApp. Te vamos a orientar para elegir el plan y después te vamos a acompañar con el acceso a la plataforma.</p></div></details>
         <details class="faq-it"><summary>Puedo hacer las clases si no estoy disponible en el horario en vivo?</summary><div class="faq-r"><p>Sí. Podés acceder a las grabaciones cuando tengas disponibilidad.</p></div></details>
         <details class="faq-it"><summary>El valor de la membresía puede aumentar?</summary><div class="faq-r"><p>No. El valor al que ingresás se mantiene mientras tu suscripción siga activa. Si te das de baja o tu medio de pago rechaza el cobro y se interrumpe la suscripción, perdés ese valor de ingreso, así que revisá cada tanto el estado de tu membresía.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5b. Donaciones -->
+  <section class="don" data-sec="papel" id="donaciones" aria-labelledby="t-don">
+    <div class="wrap don-grid">
+      <div class="don-izq">
+        <h2 id="t-don" class="scrub">Donaciones</h2>
+        <p class="don-lead" data-rev>Creemos que la fe también se acciona ayudando a quienes más lo necesitan.</p>
+        <p class="don-txt" data-rev>Por eso, el <strong>10% de cada membresía</strong> se destina a comprar alimentos, ropa, agua y colaborar con fundaciones y causas benéficas.</p>
+        <div class="don-diez" data-rev aria-hidden="true">
+          <b>10%</b>
+          <div class="don-chips"><span>Alimentos</span><span>Ropa</span><span>Agua</span><span>Fundaciones</span></div>
+        </div>
+      </div>
+      <div class="don-caja" data-rev>
+        <h3>También, podés colaborar sin ser parte de la membresía:</h3>
+        <div class="don-op">
+          <span class="don-pais">ARGENTINA</span>
+          <div class="don-alias">
+            <div><small>Alias</small><code id="alias">febuenoshabitos</code></div>
+            <button type="button" class="btn btn-borde btn-sm" id="copiar-alias">Copiar alias</button>
+          </div>
+        </div>
+        <div class="don-op">
+          <span class="don-pais">OTROS PAÍSES</span>
+          <a class="btn btn-paypal" href="https://paypal.me/MicaelaRebored" target="_blank" rel="noopener">Donar por PayPal</a>
+        </div>
+        <p class="don-gracias">Cada aporte nos ayuda a llegar a más personas. Gracias por contribuir!</p>
       </div>
     </div>
   </section>
