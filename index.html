@@ -990,5 +990,30 @@ tic(); setInterval(tic, 1000);
 })();
 })();
 </script>
+<script>
+/* Contador de visitas (privado): no muestra nada en la página; los números se ven solo en /notas. */
+(function(){try{
+  var ua=navigator.userAgent||'',ls=window.localStorage;
+  if(navigator.webdriver||/bot|crawl|spider|slurp|preview|facebookexternalhit|WhatsApp\/|Lighthouse/i.test(ua))return;
+  if(ls.getItem('fbh-yo'))return;
+  var dia=new Date().toLocaleDateString('en-CA',{timeZone:'America/Argentina/Buenos_Aires'});
+  if(ls.getItem('fbh-visita')===dia)return;
+  var q=new URLSearchParams(location.search),u=(q.get('utm_source')||'').toLowerCase(),r='';
+  try{r=new URL(document.referrer).hostname.toLowerCase()}catch(e){}
+  if(r===location.hostname)r='';
+  var t=u+' '+r,f='directo';
+  if(/Instagram/.test(ua)||/instagram|^ig\b/.test(t))f='instagram';
+  else if(/FBAN|FBAV|FB_IAB/.test(ua)||/facebook|(^|\.)fb\./.test(t))f='facebook';
+  else if(/musical_ly|BytedanceWebview|TikTok/i.test(ua)||/tiktok/.test(t))f='tiktok';
+  else if(/youtube|youtu\.be/.test(t))f='youtube';
+  else if(/whatsapp|wa\.me/.test(t))f='whatsapp';
+  else if(/(^|\.)google\./.test(t)||u==='google')f='google';
+  else if(r||u)f='otro';
+  var P='projects/fe-y-buenos-habitos-notas/databases/(default)/documents';
+  fetch('https://firestore.googleapis.com/v1/'+P+':commit?key=AIzaSyBJM3-XLwUgfKBYC7XnMZMyXmepXdiOSrA',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({writes:[{transform:{document:P+'/visitas/'+dia+'_'+f,fieldTransforms:[{fieldPath:'n',increment:{integerValue:'1'}}]}}]})})
+  .then(function(x){if(x.ok)ls.setItem('fbh-visita',dia)}).catch(function(){});
+}catch(e){}})();
+</script>
 </body>
 </html>
