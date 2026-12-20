@@ -75,6 +75,7 @@ aside{background:var(--side);border-right:1px solid var(--line);display:flex;fle
   <button class="gh nav" id="cbtn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="3.5" width="14" height="12.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 7.5h14M6 2v3M12 2v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="6" cy="11" r="1.2" fill="currentColor"/><circle cx="9" cy="11" r="1.2" fill="currentColor"/><circle cx="12" cy="11" r="1.2" fill="currentColor"/></svg>Calendario de videos</button>
   <button class="gh nav" id="fbtn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 3h14l-5 6.5V15l-4-1.6V9.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Embudos</button>
   <button class="gh nav" id="mbtn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="6.5" cy="6" r="2.6"/><path d="M1.8 15c.5-2.8 2.4-4.3 4.7-4.3s4.2 1.5 4.7 4.3"/><circle cx="12.6" cy="6.6" r="2.1"/><path d="M12.2 10.7c2 .1 3.5 1.4 4 3.8"/></g></svg>Miembros</button>
+  <button class="gh nav" id="xbtn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="2" y="3" width="14" height="12" rx="2.5"/><path d="M2 7h14M5.5 11h3"/></g></svg>Facturación</button>
   <a class="gh nav" id="dbtn" href="https://drive.google.com/drive/folders/1DGJ3CL3GsSzzDRUOvA5quL4IgXN-I6H-" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6.2 2.5h5.6l4.7 8.2-2.8 4.8H4.3L1.5 10.7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.2 2.5l4.7 8.2h5.6M11.8 2.5 7.1 10.7 4.3 15.5M1.5 10.7h9.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Drive de videos<svg class="ext" width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M5 2H2v9h9V8M7.5 1.5h4v4M11.5 1.5 6 7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></a>
   <nav id="tree" aria-label="Notas"></nav>
   <div class="foot"><span id="st">Conectando…</span><button class="gh" id="modo" type="button"></button><button class="gh" id="salir" type="button">Salir</button></div>
@@ -188,6 +189,55 @@ main{height:100dvh;overflow:auto;position:relative}
       <button class="bnew" id="fnew" type="button">+ Nuevo embudo</button>
     </div>
     <div id="fbody"></div>
+  </section>
+  <section id="fact" hidden>
+    <style>
+    #fact{max-width:1100px;margin:0 auto;padding:14px 24px 90px}
+    .xbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 16px;font-size:14px;color:var(--mute)}
+    .xseg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px}
+    .xseg button{border:0;background:none;color:var(--mute);font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;min-height:36px;cursor:pointer}
+    .xseg button[aria-pressed=true]{background:var(--sel);color:var(--ink)}
+    .xbar select,.xbar input,.xg select,.xg input{font-size:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-height:40px}
+    .xbar input{width:7.5em}
+    .xcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-bottom:10px}
+    .xcards div{background:var(--side);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+    .xcards b{display:block;font:600 28px/1.15 var(--serif);overflow-wrap:anywhere}
+    .xcards span{font-size:13px;color:var(--mute)}
+    .xcards .gan{border-color:color-mix(in srgb,var(--si) 55%,var(--line));background:color-mix(in srgb,var(--si) 12%,var(--side))}
+    .xcards .gan.neg{border-color:color-mix(in srgb,var(--no) 55%,var(--line));background:color-mix(in srgb,var(--no) 12%,var(--side))}
+    .xnote{font-size:14px;color:var(--mute);margin:0 0 18px}
+    .xbarra{display:flex;height:30px;border-radius:10px;overflow:hidden;background:var(--line);margin:4px 0 8px}
+    .xbarra i{height:100%;min-width:2px}
+    .xleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-bottom:22px}
+    .xleg span{display:inline-flex;align-items:center;gap:6px}.xleg em{width:10px;height:10px;border-radius:3px;font-style:normal}
+    #fact h3{font:600 21px/1.2 var(--serif);margin:8px 0 10px}
+    .xg{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:'n n e q' 't a c c';gap:8px 10px;align-items:center;background:var(--side);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+    .xg.futuro{border-style:dashed;opacity:.85}
+    .xg .xn{grid-area:n;font-size:16px;font-weight:600;border:0;background:none;padding:6px 0;min-width:0;width:100%}
+    .xg [data-k=tipo]{grid-area:t}.xg [data-k=cuando]{grid-area:c;justify-self:start}.xg .xq{grid-area:q}
+    .xamt{grid-area:a}
+    .xamt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+    .xamt input[type=number]{width:6.5em}
+    .xeq{grid-area:e;font-size:14px;font-weight:600;text-align:right;white-space:nowrap}
+    .xeq small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+    .xhint{grid-column:1/-1;font-size:13px;color:var(--mute);margin-top:-2px}
+    .xq.sure{background:var(--no);color:#fff}
+    .xacts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 26px}
+    .xacts .gh{color:var(--acc);font-weight:600}
+    .xtab{width:100%;border-collapse:collapse;font-size:14px}
+    .xtab th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line)}
+    .xtab td{padding:9px 6px;border-bottom:1px solid var(--line)}
+    .xtab .num{text-align:right;white-space:nowrap}
+    .pos{color:var(--si)}.neg{color:var(--no)}
+    @media(max-width:600px){.xg{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'n q' 't t' 'a a' 'c e'}.xg [data-k=tipo]{justify-self:start}}
+    .scroll{overflow-x:auto}.xtab{min-width:480px}
+    @media(max-width:760px){#fact{padding:8px 14px 90px}.xcards b{font-size:23px}}
+    </style>
+    <div class="bhead">
+      <button class="gh bk" id="xback" type="button">‹ Notas</button>
+      <h2>Facturación</h2>
+    </div>
+    <div id="xbody"></div>
   </section>
   <section id="miem" hidden>
     <style>
@@ -518,9 +568,10 @@ function fill(force){
 
 function view(v){
   mode=v;
-  $('#empty').hidden=v!=='empty';$('#board').hidden=v!=='board';$('#ed').hidden=v!=='ed';$('#gv').hidden=v!=='graph';$('#cal').hidden=v!=='cal';$('#miem').hidden=v!=='miem';$('#emb').hidden=v!=='emb';
+  $('#empty').hidden=v!=='empty';$('#board').hidden=v!=='board';$('#ed').hidden=v!=='ed';$('#gv').hidden=v!=='graph';$('#cal').hidden=v!=='cal';$('#miem').hidden=v!=='miem';$('#fact').hidden=v!=='fact';$('#emb').hidden=v!=='emb';
   document.body.classList.toggle('open',v!=='empty');
-  $('#gbtn').classList.toggle('on',v==='graph');$('#bbtn').classList.toggle('on',v==='board');$('#cbtn').classList.toggle('on',v==='cal');$('#mbtn').classList.toggle('on',v==='miem');$('#fbtn').classList.toggle('on',v==='emb');
+  $('#gbtn').classList.toggle('on',v==='graph');$('#bbtn').classList.toggle('on',v==='board');$('#cbtn').classList.toggle('on',v==='cal');$('#mbtn').classList.toggle('on',v==='miem');$('#xbtn').classList.toggle('on',v==='fact');
+  if(v==='fact'){xRender();xRate()}$('#fbtn').classList.toggle('on',v==='emb');
   if(v==='emb')fRender();
   if(v==='miem')mRender();
   if(v==='cal')calRender();
@@ -1012,6 +1063,149 @@ $('#fnew').addEventListener('click',()=>{
 $('#fbtn').addEventListener('click',()=>{cur=null;view('emb')});
 $('#fback').addEventListener('click',()=>{cur=null;view('empty')});
 
+/* Facturación */
+const G=new Map(),CI=new Map(),gpend=new Set(),gbusy=new Set(),gtim={};
+let XC={casa:'oficial',tc:'',ver:'ARS'},xLive={},xcfgPend=false;
+const CASAS={oficial:'Oficial',bolsa:'MEP',blue:'Blue',manual:'A mano'};
+const SUG=[
+  {nombre:'Edición de videos',tipo:'mensual',moneda:'ARS'},
+  {nombre:'Skool (plan)',tipo:'mensual',moneda:'USD'},
+  {nombre:'Comisión de Skool por cobro',tipo:'comision',pct:'',fijo:''},
+  {nombre:'Monotributo',tipo:'mensual',moneda:'ARS'},
+  {nombre:'Contador',tipo:'mensual',moneda:'ARS',cuando:'futuro'},
+  {nombre:'Dominio soymicareboredo.com',tipo:'anual',moneda:'USD'},
+  {nombre:'Google Meet / Workspace',tipo:'anual',moneda:'USD'}
+];
+const xtc=()=>{const v=XC.casa==='manual'?parseFloat(XC.tc):(xLive[XC.casa]&&xLive[XC.casa].venta)||parseFloat(XC.tc);return v>0?v:0};
+function xconv(a,cur){a=parseFloat(a);if(!(a>0))return 0;cur=cur||'USD';const ver=XC.ver||'ARS';if(cur===ver)return a;const t=xtc();if(!t)return NaN;return cur==='USD'?a*t:a/t}
+const xfmt=v=>isNaN(v)?'—':(v<0?'−':'')+((XC.ver||'ARS')==='ARS'?'$ '+Math.round(Math.abs(v)).toLocaleString('es-AR'):'USD '+(Math.round(Math.abs(v)*100)/100).toLocaleString('es-AR',{minimumFractionDigits:0,maximumFractionDigits:2}));
+function xCalc(){
+  const pag=[...M.values()].filter(m=>parseFloat(m.monto)>0);
+  let ing=0;for(const m of pag)ing+=xconv(m.monto,m.moneda||'USD');
+  const rows=[...G.entries()].map(([id,g])=>{
+    let mes=0;
+    if(g.tipo==='comision')mes=ing*(parseFloat(g.pct)||0)/100+xconv(g.fijo,'USD')*pag.length;
+    else if(g.tipo==='anual')mes=xconv(g.monto,g.moneda)/12;
+    else mes=xconv(g.monto,g.moneda);
+    return {id,...g,mes};
+  }).sort((a,b)=>(a.creado||0)-(b.creado||0));
+  let ahora=0,fut=0;for(const r of rows){if((r.cuando||'ahora')==='futuro')fut+=r.mes;else ahora+=r.mes}
+  return {pag,ing,rows,ahora,fut,gan:ing-ahora,proy:ing-ahora-fut};
+}
+const XCOL=['#3B6DF8','#F3C24F','#E5484D','#9B6BF3','#2BB3C0','#F28C38','#D45FA0','#8A90A6'];
+function xRender(){
+  const r=xCalc(),ver=XC.ver||'ARS',t=xtc(),mix=[...M.values()].some(m=>(m.moneda||'USD')!==ver&&parseFloat(m.monto)>0)||r.rows.some(g=>g.tipo!=='comision'&&(g.moneda||'USD')!==ver&&parseFloat(g.monto)>0);
+  const live=xLive[XC.casa],fecha=live&&live.fechaActualizacion?new Date(live.fechaActualizacion).toLocaleDateString('es-AR',{day:'numeric',month:'short'}):'';
+  $('#xbody').innerHTML=`<div class="xbar"><span>Ver en</span><div class="xseg">${['ARS','USD'].map(c=>`<button type="button" data-ver="${c}" aria-pressed="${ver===c}">${c==='ARS'?'Pesos':'Dólares'}</button>`).join('')}</div>
+    <span>Dólar</span><select id="xcasa" aria-label="Qué dólar usar">${Object.keys(CASAS).map(k=>`<option value="${k}"${XC.casa===k?' selected':''}>${CASAS[k]}</option>`).join('')}</select>
+    <input id="xtc" type="number" inputmode="decimal" min="0" step="any" aria-label="Valor del dólar en pesos" ${XC.casa==='manual'?'':'readonly'}>
+    <span id="xtcinfo">${XC.casa==='manual'?'pesos por dólar':(live?`venta · actualizado ${esc(fecha)}`:'buscando cotización…')}</span></div>
+  ${mix&&!t?'<p class="xnote neg">Hay montos en pesos y en dólares: cargá el valor del dólar para poder sumarlos.</p>':''}
+  <div class="xcards" id="xcards"></div>
+  <p class="xnote" id="xsub"></p>
+  <div class="xbarra" id="xbarra"></div><div class="xleg" id="xleg"></div>
+  <h3>Gastos</h3>
+  <div id="xgs">${r.rows.map(g=>xRow(g)).join('')||'<p class="xnote">Todavía no hay gastos cargados.</p>'}</div>
+  <div class="xacts"><button type="button" class="gh" id="xadd">+ Agregar gasto</button>${r.rows.length?'':'<button type="button" class="gh" id="xsug">Cargar gastos sugeridos (edición, Skool, monotributo…)</button>'}</div>
+  <h3>Cierres de cada mes</h3>
+  <p class="xnote">Guardá cómo quedó cada mes para tener constancia, aunque después cambien los miembros o los gastos.</p>
+  <div class="xacts"><button type="button" class="gh" id="xcierre">Guardar cierre de ${esc(mesTxt(new Date()))}</button></div>
+  <div class="scroll" id="xcierres"></div>`;
+  $('#xtc').value=XC.casa==='manual'?(XC.tc||''):(t||'');
+  for(const g of r.rows){const el=document.querySelector(`.xg[data-id="${g.id}"]`);if(!el)continue;for(const f of el.querySelectorAll('[data-k]'))f.value=g[f.dataset.k]??(f.dataset.k==='moneda'?'USD':f.dataset.k==='cuando'?'ahora':f.dataset.k==='tipo'?'mensual':'')}
+  xSync();
+}
+function xRow(g){
+  const com=g.tipo==='comision';
+  return `<div class="xg ${(g.cuando||'ahora')==='futuro'?'futuro':''}" data-id="${esc(g.id)}">
+    <input class="xn" data-k="nombre" placeholder="Nombre del gasto" aria-label="Nombre del gasto">
+    <select data-k="tipo" aria-label="Cada cuánto"><option value="mensual">Por mes</option><option value="anual">Por año</option><option value="comision">Comisión por cobro</option></select>
+    <div class="xamt">${com?`<input type="number" inputmode="decimal" min="0" step="any" data-k="pct" placeholder="%" aria-label="Porcentaje"> % de lo que entra + <input type="number" inputmode="decimal" min="0" step="any" data-k="fijo" placeholder="0" aria-label="Monto fijo por cobro en dólares"> USD por cobro`:`<select data-k="moneda" aria-label="Moneda"><option>ARS</option><option>USD</option></select><input type="number" inputmode="decimal" min="0" step="any" data-k="monto" placeholder="0" aria-label="Monto">`}</div>
+    <select data-k="cuando" aria-label="Si ya se paga"><option value="ahora">Ya se paga</option><option value="futuro">A futuro</option></select>
+    <div class="xeq" data-eq></div>
+    <button type="button" class="gh xq" data-del="1">Quitar</button>
+    ${com?'<div class="xhint">Skool Hobby: 10% + 0,30 USD por cobro · Skool Pro: 2,9% + 0,30 USD por cobro.</div>':''}
+  </div>`;
+}
+function xSync(){
+  if(mode!=='fact')return;
+  const r=xCalc(),ver=XC.ver||'ARS';
+  const marg=r.ing>0?Math.round(r.gan/r.ing*100):null;
+  $('#xcards').innerHTML=`<div><b>${esc(xfmt(r.ing))}</b><span>entra por mes · ${r.pag.length} miembro${r.pag.length===1?'':'s'} que pagan</span></div>
+    <div><b>${esc(xfmt(r.ahora))}</b><span>se va en gastos por mes</span></div>
+    <div class="gan${r.gan<0?' neg':''}"><b>${esc(xfmt(r.gan))}</b><span>ganancia por mes${marg!==null?` · ${marg}% de lo que entra`:''}</span></div>`;
+  $('#xsub').textContent=`Por año: entran ${xfmt(r.ing*12)} y quedan ${xfmt(r.gan*12)} de ganancia.`+(r.fut>0?` Si sumás los gastos a futuro (${xfmt(r.fut)} por mes), la ganancia queda en ${xfmt(r.proy)} por mes.`:'');
+  const act=r.rows.filter(g=>(g.cuando||'ahora')!=='futuro'&&g.mes>0),base=Math.max(r.ing,r.ahora)||1;
+  $('#xbarra').innerHTML=act.map((g,i)=>`<i style="width:${(g.mes/base*100).toFixed(2)}%;background:${XCOL[i%XCOL.length]}" title="${esc(g.nombre||'Gasto')}"></i>`).join('')+(r.gan>0?`<i style="width:${(r.gan/base*100).toFixed(2)}%;background:#1FC17A"></i>`:'');
+  $('#xleg').innerHTML=act.map((g,i)=>`<span><em style="background:${XCOL[i%XCOL.length]}"></em>${esc(g.nombre||'Gasto')} ${esc(xfmt(g.mes))}</span>`).join('')+(r.gan>0?`<span><em style="background:#1FC17A"></em>Ganancia ${esc(xfmt(r.gan))}</span>`:'');
+  for(const g of r.rows){
+    const el=document.querySelector(`.xg[data-id="${g.id}"]`);if(!el)continue;
+    el.classList.toggle('futuro',(g.cuando||'ahora')==='futuro');
+    el.querySelector('[data-eq]').innerHTML=`${esc(xfmt(g.mes))}<small>por mes</small>`;
+    for(const f of el.querySelectorAll('[data-k]'))if(document.activeElement!==f&&f.tagName!=='SELECT'){const v=g[f.dataset.k];f.value=v??''}
+  }
+  const cs=[...CI.values()].sort((a,b)=>(b.mes||'').localeCompare(a.mes||''));
+  $('#xcierres').innerHTML=cs.length?`<table class="xtab"><thead><tr><th>Mes</th><th class="num">Miembros</th><th class="num">Entró</th><th class="num">Gastos</th><th class="num">Ganancia</th></tr></thead><tbody>${cs.map(c=>{const [y,m]=(c.mes||'').split('-').map(Number);const mm=y?mesTxt(new Date(y,m-1,1)):c.mes;const f=v=>((v||0)<0?'−':'')+(c.moneda==='USD'?'USD ':'$ ')+Math.round(Math.abs(v||0)).toLocaleString('es-AR');return `<tr><td>${esc(mm)}</td><td class="num">${esc(c.miembros??'')}</td><td class="num">${esc(f(c.ingresos))}</td><td class="num">${esc(f(c.gastos))}</td><td class="num ${c.ganancia<0?'neg':'pos'}">${esc(f(c.ganancia))}</td></tr>`}).join('')}</tbody></table>`:'<p class="xnote">Todavía no hay cierres guardados.</p>';
+}
+function xData(){
+  if(mode!=='fact')return;
+  const f=$('#xbody').contains(document.activeElement)&&/INPUT|SELECT/.test(document.activeElement.tagName);
+  const shown=[...document.querySelectorAll('#xgs .xg')].map(e=>e.dataset.id+':'+(e.querySelector('[data-k=pct]')?'c':'n')).join(),want=xCalc().rows.map(g=>g.id+':'+(g.tipo==='comision'?'c':'n')).join();
+  if(shown!==want&&!f)xRender();else xSync();
+}
+async function xRate(){
+  for(const c of ['oficial','bolsa','blue']){
+    if(xLive[c]&&Date.now()-xLive[c]._t<6e5)continue;
+    try{const r=await fetch('https://dolarapi.com/v1/dolares/'+c);if(r.ok){const j=await r.json();if(j&&j.venta>0)xLive[c]={venta:+j.venta,fechaActualizacion:j.fechaActualizacion,_t:Date.now()}}}catch(e){}
+  }
+  if(mode==='fact'){const i=$('#xtcinfo');if(XC.casa!=='manual'&&!xLive[XC.casa]&&i)i.textContent='no se pudo traer la cotización: elegí «A mano»';xRender()}
+}
+function gqueue(id,now){if(!db){toast('Todavía no hay conexión.');return}gpend.add(id);clearTimeout(gtim[id]);gtim[id]=setTimeout(()=>gflush(id),now?0:650)}
+async function gflush(id){
+  if(gbusy.has(id)||!gpend.has(id))return;gpend.delete(id);gbusy.add(id);
+  const g=G.get(id);
+  try{if(g)await db.doc('gastos/'+id).set({nombre:g.nombre||'',tipo:g.tipo||'mensual',moneda:g.moneda||'USD',monto:g.monto??'',pct:g.pct??'',fijo:g.fijo??'',cuando:g.cuando||'ahora',creado:g.creado||Date.now(),editado:Date.now(),editor:me})}
+  catch(e){toast('No se pudo guardar el gasto.')}
+  gbusy.delete(id);if(gpend.has(id))gflush(id);
+}
+let xct;function xcfg(){if(!db)return;clearTimeout(xct);xct=setTimeout(()=>db.doc('config/facturacion').set({casa:XC.casa,tc:XC.tc||'',ver:XC.ver||'ARS',editado:Date.now(),editor:me}).catch(()=>toast('No se pudo guardar la configuración.')),500)}
+let xseq=0;function xNew(o){const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);G.set(id,{tipo:'mensual',moneda:'ARS',cuando:'ahora',creado:Date.now()+(xseq++),...o});gqueue(id,true);return id}
+$('#xbody').addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='xtc'){if(XC.casa==='manual'){XC.tc=t.value;xcfg();xSync()}return}
+  const el=t.closest('.xg'),k=t.dataset.k;if(!el||!k||t.tagName==='SELECT')return;
+  const g=G.get(el.dataset.id);if(!g)return;g[k]=t.type==='number'?(t.value===''?'':Number(t.value)):t.value;gqueue(el.dataset.id);xSync();
+});
+$('#xbody').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='xcasa'){XC.casa=t.value;if(t.value==='manual'&&!XC.tc){const l=xLive.oficial;if(l)XC.tc=l.venta}xcfg();xRender();return}
+  const el=t.closest('.xg'),k=t.dataset.k;if(!el||!k||t.tagName!=='SELECT')return;
+  const g=G.get(el.dataset.id);if(!g)return;g[k]=t.value;gqueue(el.dataset.id,true);
+  if(k==='tipo'){const a=document.activeElement;a&&a.blur();xRender()}else xSync();
+});
+$('#xbody').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.ver){XC.ver=b.dataset.ver;xcfg();xRender();return}
+  if(b.id==='xadd'){const id=xNew({nombre:''});xRender();const f=document.querySelector(`.xg[data-id="${id}"] .xn`);if(f)f.focus();return}
+  if(b.id==='xsug'){for(const o of SUG)xNew({...o});xRender();toast('Gastos sugeridos cargados: completá los montos');return}
+  if(b.dataset.del){
+    const el=b.closest('.xg'),id=el.dataset.id;
+    if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='¿Quitar?';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent='Quitar'}},3500);return}
+    clearTimeout(gtim[id]);gpend.delete(id);
+    try{await db.doc('gastos/'+id).delete();G.delete(id);xRender()}catch(x){toast('No se pudo quitar.')}
+    return;
+  }
+  if(b.id==='xcierre'){
+    const r=xCalc();if(isNaN(r.ing)||isNaN(r.ahora)){toast('Falta el valor del dólar para calcular el cierre.');return}
+    const n=new Date(),mk=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}`;
+    if(CI.has(mk)&&!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Ya hay un cierre de este mes: tocá de nuevo para reemplazarlo';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent='Guardar cierre de '+mesTxt(new Date())}},4000);return}
+    const c={mes:mk,miembros:r.pag.length,ingresos:Math.round(r.ing*100)/100,gastos:Math.round(r.ahora*100)/100,ganancia:Math.round(r.gan*100)/100,moneda:XC.ver||'ARS',dolar:xtc()||'',casa:XC.casa,guardado:Date.now(),editor:me};
+    try{await db.doc('cierres/'+mk).set(c);CI.set(mk,c);xSync();toast('Cierre guardado')}catch(x){toast('No se pudo guardar el cierre.')}
+  }
+});
+$('#xbtn').addEventListener('click',()=>{cur=null;view('fact')});
+$('#xback').addEventListener('click',()=>{cur=null;view('empty')});
+
 /* Miembros */
 const M=new Map(),mpend=new Set(),mbusy=new Set(),mtim={};
 const MA={activa:'Activa',poca:'Poca actividad',nada:'Sin actividad'},MB={activa:'Activa',poca:'Poca',nada:'Sin actividad'};
@@ -1133,7 +1327,7 @@ function login(msg,other){
 }
 function stopAll(){
   for(const u of subs)try{u()}catch(e){}
-  subs=[];notes.clear();V.clear();M.clear();FB_.clear();cur=null;home();
+  subs=[];notes.clear();V.clear();M.clear();FB_.clear();G.clear();CI.clear();cur=null;home();
 }
 try{
   firebase.initializeApp(FB);
@@ -1239,11 +1433,19 @@ try{
       for(const k of [...FB_.keys()])if(!seen.has(k)&&!fpend.has(k)&&!fbusy.has(k))FB_.delete(k);
       fSync();
     },()=>{if(mode==='emb')toast('No se pudieron cargar los embudos.')}));
+    subs.push(db.collection('gastos').onSnapshot(snap=>{
+      const seen=new Set();
+      for(const d of snap.docs){const id=d.id;seen.add(id);if(gpend.has(id)||gbusy.has(id))continue;G.set(id,{...d.data()})}
+      for(const k of [...G.keys()])if(!seen.has(k)&&!gpend.has(k)&&!gbusy.has(k))G.delete(k);
+      xData();
+    },()=>{if(mode==='fact')toast('No se pudieron cargar los gastos.')}));
+    subs.push(db.collection('cierres').onSnapshot(snap=>{CI.clear();for(const d of snap.docs)CI.set(d.id,{...d.data()});xData()},()=>{}));
+    subs.push(db.doc('config/facturacion').onSnapshot(d=>{const v=d.exists?d.data():null;if(v){XC={casa:v.casa||'oficial',tc:v.tc??'',ver:v.ver||'ARS'}}xData()},()=>{}));
     subs.push(db.collection('miembros').onSnapshot(snap=>{
       const seen=new Set();
       for(const d of snap.docs){const id=d.id;seen.add(id);if(mpend.has(id)||mbusy.has(id))continue;M.set(id,{...d.data()})}
       for(const k of [...M.keys()])if(!seen.has(k)&&!mpend.has(k)&&!mbusy.has(k))M.delete(k);
-      mData();
+      mData();xData();
     },()=>{if(mode==='miem')toast('No se pudo cargar la lista de miembros.')}));
     subs.push(db.collection('videos').onSnapshot(snap=>{
       const seen=new Set();
