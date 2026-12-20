@@ -148,6 +148,27 @@ section h2{text-wrap:balance}
 .js.ready .hero .lead{transition-delay:.6s}.js.ready .hero .cta-h{transition-delay:.8s}
 .apps{margin-top:44px}
 
+/* Portada: aurora suave en movimiento */
+.hero{position:relative;isolation:isolate}
+.hero-fondo{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.hero-fondo i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.36;will-change:transform}
+.hero-fondo i:nth-child(1){width:38vw;height:38vw;left:-10vw;top:-12vw;background:#A9C1FF;animation:au1 28s ease-in-out infinite alternate}
+.hero-fondo i:nth-child(2){width:34vw;height:34vw;right:-8vw;top:-6vw;background:#D3C6FF;animation:au2 32s ease-in-out infinite alternate}
+.hero-fondo i:nth-child(3){width:30vw;height:30vw;left:-6vw;top:22vw;background:#C6E3FF;animation:au3 26s ease-in-out infinite alternate}
+.hero-fondo i:nth-child(4){width:32vw;height:32vw;right:-6vw;top:20vw;background:#B9CCFF;animation:au4 30s ease-in-out infinite alternate}
+.hero-fondo i:nth-child(5){width:28vw;height:28vw;left:36vw;top:30vw;background:#E0D7FF;opacity:.3;animation:au5 34s ease-in-out infinite alternate}
+@keyframes au1{to{transform:translate(7vw,5vw) scale(1.1)}}
+@keyframes au2{to{transform:translate(-6vw,6vw) scale(.94)}}
+@keyframes au3{to{transform:translate(6vw,-5vw) scale(1.08)}}
+@keyframes au4{to{transform:translate(-7vw,-4vw) scale(1.06)}}
+@keyframes au5{to{transform:translate(-5vw,-6vw) scale(1.12)}}
+@media (max-width:819px){.hero-fondo i{filter:blur(56px)}
+  .hero-fondo i:nth-child(1){width:80vw;height:80vw;top:-20vw}
+  .hero-fondo i:nth-child(2){width:72vw;height:72vw;top:30vh}
+  .hero-fondo i:nth-child(3){width:70vw;height:70vw;top:62vh}
+  .hero-fondo i:nth-child(4){width:66vw;height:66vw;top:92vh}
+  .hero-fondo i:nth-child(5){width:60vw;height:60vw;left:20vw;top:120vh}}
+.rm .hero-fondo i{animation:none!important}
 /* ===== Lo que aprendés (pantalla completa) ===== */
 .habito{padding:0}
 .habito-sticky{min-height:100svh;display:flex;align-items:center;padding:110px 0 80px}
@@ -424,6 +445,7 @@ html[data-sec="azul"] main .btn-azul{background:#fff;color:var(--azul);box-shado
 
   <!-- 1. Portada -->
   <section class="hero" data-sec="papel" aria-labelledby="titulo">
+    <div class="hero-fondo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="wrap">
       <p class="etiqueta">FE Y BUENOS HÁBITOS</p>
       <h1 class="titulo" id="titulo" data-split>Poné en acción la fe y transformá tu manera de vivir</h1>
