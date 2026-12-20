@@ -1114,7 +1114,7 @@ function vRender(){
   <div class="vdays">${days.map((d,i)=>`<span>${i%5===0||i===29?esc(lab(d)):''}</span>`).join('')}</div>
   <h3 style="font:600 21px/1.2 var(--serif);margin:22px 0 8px">De dónde llegan · últimos 30 días</h3>
   ${src.length?`<div class="vsrc">${src.map(([f,n])=>`<div><span>${esc(VF[f]||f)}</span><b style="width:${(n/smax*100).toFixed(1)}%"></b><em>${n} · ${Math.round(n/Math.max(t30,1)*100)}%</em></div>`).join('')}</div>`:'<p class="xnote">Todavía no hay visitas registradas.</p>'}
-  <p class="xnote">Cuenta una visita por persona por día, sin robots. No cuenta las de ustedes si alguna vez entraron a esta app desde ese mismo navegador. WhatsApp casi nunca avisa de dónde viene la gente, así que esas visitas suelen aparecer como «Directo». Para saber exacto qué publicación trae gente, agregá al final del link <b>?utm_source=instagram</b> (o el nombre de la red).</p>`;
+  <p class="xnote">Se cuenta una visita por persona por día, sin robots. No se cuentan las visitas desde navegadores donde se abrió esta app. Las visitas que llegan desde WhatsApp figuran como «Directo».</p>`;
 }
 $('#vbtn').addEventListener('click',()=>{cur=null;view('visit')});
 $('#vback').addEventListener('click',()=>{cur=null;view('empty')});
