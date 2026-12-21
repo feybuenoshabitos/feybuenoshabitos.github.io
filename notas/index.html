@@ -230,7 +230,24 @@ main{height:100dvh;overflow:auto;position:relative}
     .xcards .gan{border-color:color-mix(in srgb,var(--si) 55%,var(--line));background:color-mix(in srgb,var(--si) 12%,var(--side))}
     .xcards .gan.neg{border-color:color-mix(in srgb,var(--no) 55%,var(--line));background:color-mix(in srgb,var(--no) 12%,var(--side))}
     .xnote{font-size:14px;color:var(--mute);margin:0 0 18px}
-    .xbarra{display:flex;height:30px;border-radius:10px;overflow:hidden;background:var(--line);margin:4px 0 8px}
+    #fact{--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#6a4ce2,#9887ef);--so:light-dark(#9a9a9a,#6f6f6f);--sg:light-dark(#008a17,#0aac23)}
+    .xbarra{display:flex;gap:2px;height:30px;border-radius:10px;overflow:hidden;margin:4px 0 8px}
+    .xpv{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 10px;font-size:14px;color:var(--mute)}
+    .xcard{position:relative;background:var(--side);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
+    .xcard h4{margin:0 0 2px;font-size:15px;font-weight:700}
+    .xcard .sub{font-size:13px;color:var(--mute);margin:0 0 10px}
+    .xsvg{display:block;width:100%;overflow:visible}
+    .xsvg text{fill:var(--mute);font-size:12px;font-family:inherit}
+    .xsvg .grid{stroke:var(--line);stroke-width:1}
+    .xtip{position:absolute;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.45;box-shadow:0 6px 20px rgb(0 0 0/.25);white-space:nowrap;z-index:3}
+    .xtip b{font-weight:700}.xtip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+    .xdon{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:center}
+    .xdl{display:grid;gap:8px;font-size:14px}
+    .xdl div{display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:8px;align-items:center}
+    .xdl em{width:12px;height:12px;border-radius:3px}
+    .xdl span:nth-child(3){font-weight:600}.xdl span:nth-child(4){color:var(--mute);font-size:13px;min-width:3em;text-align:right}
+    .xmsel{font-size:15px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:38px}
+    @media(max-width:700px){.xdon{grid-template-columns:1fr}}
     .xbarra i{height:100%;min-width:2px}
     .xleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-bottom:22px}
     .xleg span{display:inline-flex;align-items:center;gap:6px}.xleg em{width:10px;height:10px;border-radius:3px;font-style:normal}
@@ -1148,7 +1165,96 @@ function xCalc(){
   let ahora=0,fut=0;for(const r of rows){if((r.cuando||'ahora')==='futuro')fut+=r.mes;else ahora+=r.mes}
   return {pag,ing,rows,ahora,fut,gan:ing-ahora,proy:ing-ahora-fut};
 }
-const XCOL=['#3B6DF8','#F3C24F','#E5484D','#9B6BF3','#2BB3C0','#F28C38','#D45FA0','#8A90A6'];
+const XCOL=['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)','var(--s6)'];
+let xpv='resumen',xbm='gan';try{xpv=localStorage.getItem('fbh-xpv')||'resumen'}catch(e){}
+function xSlices(r){
+  let act=r.rows.filter(g=>(g.cuando||'ahora')!=='futuro'&&g.mes>0).map(g=>({n:g.nombre||'Gasto',v:g.mes}));
+  act.sort((a,b)=>b.v-a.v);
+  if(act.length>6){const o=act.slice(5).reduce((t,x)=>t+x.v,0);act=act.slice(0,5).concat([{n:'Otros gastos',v:o,o:1}])}
+  return act.map((x,i)=>({...x,c:x.o?'var(--so)':XCOL[i]}));
+}
+function xSeries(r){
+  const ver=XC.ver||'ARS',t=xtc();
+  const cv=(v,c)=>{v=+v||0;if((c.moneda||'ARS')===ver)return v;const d=+c.dolar||t;if(!d)return NaN;return ver==='ARS'?v*d:v/d};
+  const out=[...CI.values()].filter(c=>c.mes).map(c=>({mes:c.mes,ing:cv(c.ingresos,c),gas:cv(c.gastos,c),gan:cv(c.ganancia,c)}));
+  const n=new Date(),mk=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}`;
+  if(!out.some(x=>x.mes===mk))out.push({mes:mk,ing:r.ing,gas:r.ahora,gan:r.gan,live:1});
+  return out.sort((a,b)=>a.mes.localeCompare(b.mes)).slice(-12);
+}
+const mlab=(mk,long)=>{const [y,m]=mk.split('-').map(Number);const d=new Date(y,m-1,1);return long?mesTxt(d):d.toLocaleDateString('es-AR',{month:'short'}).replace('.','')};
+const xshort=v=>{if(isNaN(v))return'—';const a=Math.abs(v),sg=v<0?'−':'';const p=(XC.ver||'ARS')==='ARS'?'$':'US$';return sg+p+(a>=1e6?(a/1e6).toLocaleString('es-AR',{maximumFractionDigits:1})+'M':a>=1e3?(a/1e3).toLocaleString('es-AR',{maximumFractionDigits:1})+'k':Math.round(a).toLocaleString('es-AR'))};
+function xNice(mn,mx){const r=(mx-mn)||1,raw=r/4,p=Math.pow(10,Math.floor(Math.log10(raw)));const st=[1,2,2.5,5,10].map(m=>m*p).find(v=>v>=raw);const lo=Math.floor(mn/st)*st,hi=Math.ceil(mx/st)*st;const t=[];for(let v=lo;v<=hi+st/2;v+=st)t.push(v);return{lo,hi,t}}
+function xTip(card,html,x,y){let t=card.querySelector('.xtip');if(!t){t=document.createElement('div');t.className='xtip';card.append(t)}t.innerHTML=html;t.hidden=false;const cw=card.clientWidth,tw=t.offsetWidth;t.style.left=Math.max(8,Math.min(cw-tw-8,x-tw/2))+'px';t.style.top=Math.max(4,y-t.offsetHeight-12)+'px'}
+function xTipOff(card){const t=card&&card.querySelector('.xtip');if(t)t.hidden=true}
+function xPanel(r){
+  const box=$('#xpanel');if(!box)return;
+  for(const b of document.querySelectorAll('.xpv [data-pv]'))b.setAttribute('aria-pressed',String(b.dataset.pv===xpv));
+  $('#xres').hidden=xpv!=='resumen';box.hidden=xpv==='resumen';
+  if(xpv==='resumen'){box.innerHTML='';return}
+  const NS='http://www.w3.org/2000/svg';
+  if(xpv==='circular'){
+    const sl=xSlices(r),gan=Math.max(r.gan,0),tot=sl.reduce((t,x)=>t+x.v,0)+gan||1;
+    const parts=sl.map(x=>({...x}));if(gan>0)parts.push({n:'Ganancia',v:gan,c:'var(--sg)'});
+    const se=xSeries(r),prev=se.filter(x=>!x.live&&x.mes<se[se.length-1].mes).pop();
+    const dif=prev&&!isNaN(prev.gan)?r.gan-prev.gan:null;
+    const N=96,R1=104,R2=136,ticks=[];let acc=0,pi=0;
+    for(let i=0;i<N;i++){const mid=(i+.5)/N*tot;while(pi<parts.length-1&&mid>acc+parts[pi].v){acc+=parts[pi].v;pi++}const a=i/N*2*Math.PI-Math.PI/2;ticks.push(`<line x1="${150+R1*Math.cos(a)}" y1="${150+R1*Math.sin(a)}" x2="${150+R2*Math.cos(a)}" y2="${150+R2*Math.sin(a)}" stroke="${parts.length?parts[pi].c:'var(--line)'}" stroke-width="4.5" stroke-linecap="round" data-i="${pi}"/>`)}
+    box.innerHTML=`<div class="xcard"><h4>A dónde va lo que entra</h4><p class="sub">Este mes · ${esc(xfmt(r.ing))} en total</p>
+    <div class="xdon"><svg class="xsvg" viewBox="0 0 300 300" role="img" aria-label="Gráfico circular de gastos y ganancia">${ticks.join('')}
+      <text x="150" y="146" text-anchor="middle" style="fill:var(--ink);font:600 30px var(--serif)">${esc(xshort(r.gan))}</text>
+      <text x="150" y="170" text-anchor="middle">ganancia por mes</text>
+      ${dif!==null?`<text x="150" y="190" text-anchor="middle" style="fill:${dif<0?'var(--no)':'var(--sg)'}">${dif<0?'−':'+'}${esc(xshort(Math.abs(dif)).replace('−',''))} vs ${esc(mlab(prev.mes))}</text>`:''}
+    </svg>
+    <div class="xdl">${parts.map(x=>`<div><em style="background:${x.c}"></em><span>${esc(x.n)}</span><span>${esc(xfmt(x.v))}</span><span>${Math.round(x.v/tot*100)}%</span></div>`).join('')||'<p class="xnote">Todavía no hay ingresos ni gastos cargados.</p>'}${r.gan<0?`<p class="xnote neg" style="margin:4px 0 0">Los gastos superan lo que entra por ${esc(xfmt(-r.gan))}.</p>`:''}</div></div></div>`;
+    return;
+  }
+  const se=xSeries(r);
+  if(xpv==='barras'){
+    const key=xbm,names={ing:'Entró',gas:'Gastos',gan:'Ganancia'};
+    box.innerHTML=`<div class="xcard" id="xbc"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between"><div><h4>${names[key]} por mes</h4><p class="sub">${se.length>1?'Meses con cierre guardado':'Guardá el cierre de cada mes para ir viendo la comparación'}</p></div>
+    <select class="xmsel" id="xbm" aria-label="Qué mostrar">${Object.keys(names).map(k=>`<option value="${k}"${k===key?' selected':''}>${names[k]}</option>`).join('')}</select></div><svg class="xsvg" id="xbsvg" height="240" role="img" aria-label="Gráfico de barras por mes"></svg></div>`;
+    const svg=$('#xbsvg'),card=$('#xbc');
+    const draw=()=>{
+      const W=svg.clientWidth||600,H=240,pl=54,pb=26,pt=10,vals=se.map(x=>x[key]).map(v=>isNaN(v)?0:v);
+      const nk=xNice(Math.min(0,...vals),Math.max(0,...vals)),mx=nk.hi,mn=nk.lo,rng=(mx-mn)||1,y=v=>pt+(mx-v)/rng*(H-pt-pb),y0=y(0);
+      const bw=Math.min(56,(W-pl)/se.length*.56),step=(W-pl)/se.length;
+      let h='';for(const v of nk.t){h+=`<line class="grid" x1="${pl}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end">${esc(xshort(v))}</text>`}
+      const col=key==='gan'?'var(--sg)':key==='gas'?'var(--s2)':'var(--s1)';
+      se.forEach((x,i)=>{const v=isNaN(x[key])?0:x[key],cx=pl+step*i+step/2,top=Math.min(y(v),y0),hh=Math.max(2,Math.abs(y(v)-y0));
+        h+=`<rect x="${cx-bw/2}" y="${top}" width="${bw}" height="${hh}" rx="4" fill="${v<0?'var(--no)':col}" opacity="${x.live?.55:1}" data-i="${i}"/><rect x="${cx-step/2}" y="${pt}" width="${step}" height="${H-pt-pb}" fill="transparent" data-i="${i}"/><text x="${cx}" y="${H-8}" text-anchor="middle">${esc(mlab(x.mes))}${x.live?'*':''}</text>`});
+      svg.innerHTML=h;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    };
+    draw();new ResizeObserver(draw).observe(svg);
+    svg.addEventListener('pointermove',e=>{const i=e.target.dataset&&e.target.dataset.i;if(i===undefined)return xTipOff(card);const x=se[+i],b=card.getBoundingClientRect();xTip(card,`<b>${esc(mlab(x.mes,1))}</b>${x.live?' (en curso)':''}<br>${esc(names[key])}: ${esc(xfmt(x[key]))}`,e.clientX-b.left,e.clientY-b.top)});
+    svg.addEventListener('pointerleave',()=>xTipOff(card));
+    box.insertAdjacentHTML('beforeend','<p class="xnote">* Mes en curso, todavía sin cierre: se calcula con los datos de hoy.</p>');
+    return;
+  }
+  if(xpv==='lineas'){
+    box.innerHTML=`<div class="xcard" id="xlc"><h4>Entró y gastos, mes a mes</h4><p class="sub">${se.length>1?'La distancia entre las dos líneas es la ganancia':'Con dos o más cierres guardados se ve la evolución'}</p>
+    <div class="xleg" style="margin:0 0 6px"><span><em style="background:var(--s1)"></em>Entró</span><span><em style="background:var(--s2)"></em>Gastos</span></div>
+    <svg class="xsvg" id="xlsvg" height="240" role="img" aria-label="Gráfico de líneas de ingresos y gastos"></svg></div>`;
+    const svg=$('#xlsvg'),card=$('#xlc');let geo=null;
+    const draw=()=>{
+      const W=svg.clientWidth||600,H=240,pl=54,pr=14,pb=26,pt=10;
+      const all=se.flatMap(x=>[x.ing,x.gas]).filter(v=>!isNaN(v)),nk=xNice(0,Math.max(1,...all)),mx=nk.hi;
+      const X=i=>se.length<2?(pl+W-pr)/2:pl+(W-pl-pr)*i/(se.length-1),Y=v=>pt+(1-(isNaN(v)?0:v)/mx)*(H-pt-pb);
+      let h='';for(const v of nk.t){h+=`<line class="grid" x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end">${esc(xshort(v))}</text>`}
+      const path=k=>se.map((x,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(x[k]).toFixed(1)}`).join('');
+      h+=`<path d="${path('ing')}L${X(se.length-1)},${H-pb}L${X(0)},${H-pb}Z" fill="var(--s1)" opacity=".10"/>`;
+      h+=`<path d="${path('ing')}" fill="none" stroke="var(--s1)" stroke-width="2.5" stroke-linejoin="round"/><path d="${path('gas')}" fill="none" stroke="var(--s2)" stroke-width="2.5" stroke-linejoin="round"/>`;
+      se.forEach((x,i)=>{h+=`<circle cx="${X(i)}" cy="${Y(x.ing)}" r="4" fill="var(--s1)" stroke="var(--side)" stroke-width="2"/><circle cx="${X(i)}" cy="${Y(x.gas)}" r="4" fill="var(--s2)" stroke="var(--side)" stroke-width="2"/><text x="${X(i)}" y="${H-8}" text-anchor="middle">${esc(mlab(x.mes))}${x.live?'*':''}</text>`});
+      h+=`<line id="xcross" x1="0" x2="0" y1="${pt}" y2="${H-pb}" stroke="var(--mute)" stroke-dasharray="3 3" visibility="hidden"/><rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${H-pt-pb}" fill="transparent" id="xhit"/>`;
+      svg.innerHTML=h;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);geo={X,W,pl,pr};
+    };
+    draw();new ResizeObserver(draw).observe(svg);
+    svg.addEventListener('pointermove',e=>{if(!geo)return;const b=svg.getBoundingClientRect(),px=(e.clientX-b.left)*(geo.W/b.width);let bi=0,bd=1e9;se.forEach((x,i)=>{const d=Math.abs(geo.X(i)-px);if(d<bd){bd=d;bi=i}});
+      const c=$('#xcross');if(c){c.setAttribute('x1',geo.X(bi));c.setAttribute('x2',geo.X(bi));c.setAttribute('visibility','visible')}
+      const x=se[bi],cb=card.getBoundingClientRect();xTip(card,`<b>${esc(mlab(x.mes,1))}</b>${x.live?' (en curso)':''}<br><i style="background:var(--s1)"></i>Entró ${esc(xfmt(x.ing))}<br><i style="background:var(--s2)"></i>Gastos ${esc(xfmt(x.gas))}<br>Ganancia <b class="${x.gan<0?'neg':'pos'}">${esc(xfmt(x.gan))}</b>`,geo.X(bi)*(b.width/geo.W)+(b.left-cb.left),e.clientY-cb.top)});
+    svg.addEventListener('pointerleave',()=>{xTipOff(card);const c=$('#xcross');if(c)c.setAttribute('visibility','hidden')});
+    box.insertAdjacentHTML('beforeend','<p class="xnote">* Mes en curso, todavía sin cierre: se calcula con los datos de hoy.</p>');
+  }
+}
 function xRender(){
   const r=xCalc(),ver=XC.ver||'ARS',t=xtc(),mix=[...M.values()].some(m=>(m.moneda||'USD')!==ver&&parseFloat(m.monto)>0)||r.rows.some(g=>g.tipo!=='comision'&&(g.moneda||'USD')!==ver&&parseFloat(g.monto)>0);
   const live=xLive[XC.casa],fecha=live&&live.fechaActualizacion?new Date(live.fechaActualizacion).toLocaleDateString('es-AR',{day:'numeric',month:'short'}):'';
@@ -1159,7 +1265,9 @@ function xRender(){
   ${mix&&!t?'<p class="xnote neg">Hay montos en pesos y en dólares: cargá el valor del dólar para poder sumarlos.</p>':''}
   <div class="xcards" id="xcards"></div>
   <p class="xnote" id="xsub"></p>
-  <div class="xbarra" id="xbarra"></div><div class="xleg" id="xleg"></div>
+  <div class="xpv"><span>Ver como</span><div class="xseg" role="group" aria-label="Tipo de panel">${[['resumen','Resumen'],['circular','Circular'],['barras','Barras'],['lineas','Líneas']].map(([k,l])=>`<button type="button" data-pv="${k}" aria-pressed="${xpv===k}">${l}</button>`).join('')}</div></div>
+  <div id="xres"><div class="xbarra" id="xbarra"></div><div class="xleg" id="xleg"></div></div>
+  <div id="xpanel" hidden></div>
   <h3>Gastos</h3>
   <div id="xgs">${r.rows.map(g=>xRow(g)).join('')||'<p class="xnote">Todavía no hay gastos cargados.</p>'}</div>
   <div class="xacts"><button type="button" class="gh" id="xadd">+ Agregar gasto</button>${r.rows.length?'':'<button type="button" class="gh" id="xsug">Cargar gastos sugeridos (edición, Skool, monotributo…)</button>'}</div>
@@ -1200,6 +1308,7 @@ function xSync(){
     el.querySelector('[data-eq]').innerHTML=`${esc(xfmt(g.mes))}<small>por mes</small>`;
     for(const f of el.querySelectorAll('[data-k]'))if(document.activeElement!==f&&f.tagName!=='SELECT'){const v=g[f.dataset.k];f.value=v??''}
   }
+  xPanel(r);
   const cs=[...CI.values()].sort((a,b)=>(b.mes||'').localeCompare(a.mes||''));
   $('#xcierres').innerHTML=cs.length?`<table class="xtab"><thead><tr><th>Mes</th><th class="num">Miembros</th><th class="num">Entró</th><th class="num">Gastos</th><th class="num">Ganancia</th></tr></thead><tbody>${cs.map(c=>{const [y,m]=(c.mes||'').split('-').map(Number);const mm=y?mesTxt(new Date(y,m-1,1)):c.mes;const f=v=>((v||0)<0?'−':'')+(c.moneda==='USD'?'USD ':'$ ')+Math.round(Math.abs(v||0)).toLocaleString('es-AR');return `<tr><td>${esc(mm)}</td><td class="num">${esc(c.miembros??'')}</td><td class="num">${esc(f(c.ingresos))}</td><td class="num">${esc(f(c.gastos))}</td><td class="num ${c.ganancia<0?'neg':'pos'}">${esc(f(c.ganancia))}</td></tr>`}).join('')}</tbody></table>`:'<p class="xnote">Todavía no hay cierres guardados.</p>';
 }
@@ -1234,6 +1343,7 @@ $('#xbody').addEventListener('input',e=>{
 });
 $('#xbody').addEventListener('change',e=>{
   const t=e.target;
+  if(t.id==='xbm'){xbm=t.value;xPanel(xCalc());return}
   if(t.id==='xcasa'){XC.casa=t.value;if(t.value==='manual'&&!XC.tc){const l=xLive.oficial;if(l)XC.tc=l.venta}xcfg();xRender();return}
   const el=t.closest('.xg'),k=t.dataset.k;if(!el||!k||t.tagName!=='SELECT')return;
   const g=G.get(el.dataset.id);if(!g)return;g[k]=t.value;gqueue(el.dataset.id,true);
@@ -1242,6 +1352,7 @@ $('#xbody').addEventListener('change',e=>{
 $('#xbody').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.ver){XC.ver=b.dataset.ver;xcfg();xRender();return}
+  if(b.dataset.pv){xpv=b.dataset.pv;try{localStorage.setItem('fbh-xpv',xpv)}catch(x){}xPanel(xCalc());return}
   if(b.id==='xadd'){const id=xNew({nombre:''});xRender();const f=document.querySelector(`.xg[data-id="${id}"] .xn`);if(f)f.focus();return}
   if(b.id==='xsug'){for(const o of SUG)xNew({...o});xRender();toast('Gastos sugeridos cargados: completá los montos');return}
   if(b.dataset.del){
