@@ -193,7 +193,20 @@ main{height:100dvh;overflow:auto;position:relative}
   </section>
   <section id="visit" hidden>
     <style>
-    #visit{max-width:1000px;margin:0 auto;padding:14px 24px 90px}
+    #visit{max-width:1000px;margin:0 auto;padding:14px 24px 90px;--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--s7:light-dark(#6a4ce2,#9887ef);--so:light-dark(#9a9a9a,#6f6f6f)}
+    .vtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}
+    .vtile{background:var(--side);border:1px solid var(--line);border-radius:16px;padding:14px 16px 12px;min-width:0}
+    .vtile span{font-size:13px;color:var(--mute)}
+    .vtile b{display:block;font:600 30px/1.2 var(--serif);margin:2px 0 6px;overflow-wrap:anywhere}
+    .vtile svg{display:block;width:100%;height:44px;margin-bottom:8px}
+    .vtile small{display:block;font-size:13px;line-height:1.35;color:var(--mute)}
+    .vtile .sube{color:light-dark(#006e12,#2fc946);font-weight:700}.vtile .baja{color:light-dark(#c22f31,#f47b7c);font-weight:700}
+    .vdos{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px}
+    .vdos .xdon{grid-template-columns:minmax(0,190px) minmax(0,1fr)}
+    .vley{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:0 0 8px}
+    .vley em{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+    @media(max-width:860px){.vtiles{grid-template-columns:repeat(2,minmax(0,1fr))}.vdos{grid-template-columns:minmax(0,1fr)}}
+    @media(max-width:480px){.vdos .xdon{grid-template-columns:minmax(0,1fr)}.vdos .xdon svg{max-width:220px;margin:0 auto}}
     .vchart{display:flex;align-items:flex-end;gap:3px;height:180px;padding:10px 0 0;border-bottom:1px solid var(--line)}
     .vchart div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:3px}
     .vchart i{display:block;width:100%;background:#1450F5;border-radius:4px 4px 0 0;min-height:2px}
@@ -210,7 +223,7 @@ main{height:100dvh;overflow:auto;position:relative}
     <div class="bhead">
       <button class="gh bk" id="vback" type="button">‹ Notas</button>
       <h2>Visitas web</h2>
-      <span class="xnote" style="margin:0;width:100%">soymicareboredo.com</span>
+      <span class="xnote" style="margin:0;width:100%">febuenoshabitos.com</span>
     </div>
     <div id="vbody"></div>
   </section>
@@ -1109,8 +1122,80 @@ $('#fback').addEventListener('click',()=>{cur=null;view('empty')});
 const VI=new Map(),VDESDE='2026-12-20';
 const VF={instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',youtube:'YouTube',google:'Google',whatsapp:'WhatsApp',directo:'Directo (link o WhatsApp)',otro:'Otras páginas'};
 const arDay=d=>d.toLocaleDateString('en-CA',{timeZone:'America/Argentina/Buenos_Aires'});
+const VC={instagram:'var(--s1)',directo:'var(--s2)',google:'var(--s3)',facebook:'var(--s4)',tiktok:'var(--s5)',youtube:'var(--s6)',whatsapp:'var(--s7)',otro:'var(--so)'};
+let vpv='resumen',vdias=30;try{vpv=localStorage.getItem('fbh-vpv')||'resumen';vdias=+localStorage.getItem('fbh-vdias')||30}catch(e){}
+const vPlu=n=>`${n.toLocaleString('es-AR')} visita${n===1?'':'s'}`;
+const vDate=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd)};
+const vShift=(d,k)=>{const x=vDate(d);x.setDate(x.getDate()+k);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+const vLab=d=>vDate(d).toLocaleDateString('es-AR',{day:'numeric',month:'short'}).replace('.','');
+const vNum=v=>v.toLocaleString('es-AR',{maximumFractionDigits:1});
+function vSeg(){return `<div class="xpv" style="margin-top:0"><span>Ver como</span><div class="xseg" role="group" aria-label="Tipo de vista">${[['resumen','Resumen'],['panel','Panel']].map(([k,l])=>`<button type="button" data-vpv="${k}" aria-pressed="${vpv===k}">${l}</button>`).join('')}</div>${vpv==='panel'?`<span>Período</span><div class="xseg" role="group" aria-label="Período">${[7,30,90].map(k=>`<button type="button" data-vd="${k}" aria-pressed="${vdias===k}">${k} días</button>`).join('')}</div>`:''}</div>`}
+function vPanel(){
+  const hoy=arDay(new Date()),D={};
+  for(const [id,n] of VI){const i=id.indexOf('_'),dia=id.slice(0,i);let f=id.slice(i+1);if(i<0||dia<VDESDE)continue;if(!VC[f])f='otro';(D[dia]=D[dia]||{})[f]=(D[dia][f]||0)+n}
+  const sum=d=>Object.values(D[d]||{}).reduce((a,b)=>a+b,0);
+  const ini=vShift(hoy,1-vdias),corto=ini<VDESDE,days=[];
+  for(let d=corto?VDESDE:ini;d<=hoy;d=vShift(d,1))days.push(d);
+  const vals=days.map(sum),tot=vals.reduce((a,b)=>a+b,0),src={};
+  days.forEach(d=>{for(const f in D[d]||{})src[f]=(src[f]||0)+D[d][f]});
+  const ord=Object.keys(VC).filter(f=>src[f]),sl=Object.entries(src).sort((a,b)=>b[1]-a[1]);
+  const cerr=days.filter(d=>d<hoy),prom=cerr.length?cerr.reduce((t,d)=>t+sum(d),0)/cerr.length:null;
+  const mejor=days.reduce((m,d)=>sum(d)>sum(m)?d:m,days[0]),ayer=vShift(hoy,-1);
+  /* período anterior: solo si el contador ya existía entonces */
+  let cmp=corto?`Contando desde el ${esc(vLab(VDESDE))}`:`Todavía no hay ${vdias} días previos para comparar`;const pi=vShift(ini,-vdias);
+  if(pi>=VDESDE){let ant=0;for(let k=0;k<vdias;k++)ant+=sum(vShift(pi,k));const p=ant?Math.round((tot-ant)/ant*100):null;cmp=p===null?'Sin visitas en el período anterior':`<span class="${p<0?'baja':'sube'}">${p<0?'▼':'▲'} ${Math.abs(p)}%</span> vs. los ${vdias} días previos`}
+  const spark=v=>{if(v.length<2)return'';const m=Math.max(1,...v),X=i=>(i/(v.length-1)*200).toFixed(1),Y=n=>(41-n/m*36).toFixed(1),l=v.map((n,i)=>`${i?'L':'M'}${X(i)},${Y(n)}`).join('');return `<svg viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"><path d="${l}L200,44L0,44Z" fill="var(--s1)" opacity=".16"/><path d="${l}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`};
+  let ac=0;const acu=vals.map(v=>ac+=v),top=sl[0];
+  const tile=(t,b,v,n)=>`<div class="vtile"><span>${t}</span><b>${b}</b>${v?spark(v):''}<small>${n}</small></div>`;
+  /* anillo */
+  let a0=-Math.PI/2;const R=74,CX=100,arcs=sl.map(([f,n])=>{const an=n/Math.max(tot,1)*2*Math.PI,g=sl.length>1?Math.min(.02,an/4):0,a=a0+g,b=a0+an-g;a0+=an;
+    const t=`data-f="${f}" fill="none" stroke="${VC[f]}" stroke-width="30"`;
+    return sl.length===1?`<circle cx="${CX}" cy="${CX}" r="${R}" ${t}/>`:`<path d="M${CX+R*Math.cos(a)},${CX+R*Math.sin(a)}A${R},${R} 0 ${b-a>Math.PI?1:0} 1 ${CX+R*Math.cos(b)},${CX+R*Math.sin(b)}" ${t}/>`}).join('');
+  const pc=n=>Math.round(n/Math.max(tot,1)*100);
+  /* promedio por día de la semana, sin contar hoy porque no terminó */
+  const wd=[1,2,3,4,5,6,0].map(k=>{const l=cerr.filter(d=>vDate(d).getDay()===k);return{k,n:l.length,v:l.length?l.reduce((t,d)=>t+sum(d),0)/l.length:null}}),wm=Math.max(1,...wd.map(x=>x.v||0)),WN=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  $('#vbody').innerHTML=vSeg()+`<div class="vtiles">
+    ${tile('Visitas en el período',tot.toLocaleString('es-AR'),acu,cmp+'<br>La línea va sumando día a día')}
+    ${tile('Hoy, hasta ahora',sum(hoy).toLocaleString('es-AR'),null,ayer>=VDESDE?`Ayer: ${vPlu(sum(ayer))} en todo el día`:'')}
+    ${tile('Promedio por día',prom===null?'—':vNum(prom),vals.slice(0,-1),'Sin contar hoy, que no terminó')}
+    ${tile('Mejor día',tot?esc(vLab(mejor)):'—',null,tot?`${vPlu(sum(mejor))}${top?`<br>Llegan más desde ${esc((VF[top[0]]||top[0]).replace(/ \(.*/,''))}`:''}`:'Todavía no hay visitas')}
+  </div>
+  <div class="xcard" id="vsc"><h4>Visitas por día y de dónde llegan</h4><p class="sub">${corto?`El contador empezó el ${esc(vLab(VDESDE))}, por eso todavía no llega a ${vdias} días`:`Últimos ${vdias} días`} · la última barra es hoy</p>
+    <div class="vley">${ord.map(f=>`<span><em style="background:${VC[f]}"></em>${esc(VF[f])}</span>`).join('')}</div>
+    <svg class="xsvg" id="vssvg" height="240" role="img" aria-label="Barras de visitas por día separadas por origen"></svg></div>
+  <div class="vdos">
+    <div class="xcard" id="vdc"><h4>De dónde llegan</h4><p class="sub">Del total del período</p>${sl.length?`<div class="xdon"><svg class="xsvg" viewBox="0 0 200 200" role="img" aria-label="Anillo de visitas por origen">${arcs}<text x="100" y="103" text-anchor="middle" style="fill:var(--ink);font:600 32px var(--serif)">${tot.toLocaleString('es-AR')}</text><text x="100" y="122" text-anchor="middle">visitas</text></svg>
+      <div class="xdl">${sl.map(([f,n])=>`<div><em style="background:${VC[f]}"></em><span>${esc(VF[f])}</span><span>${n.toLocaleString('es-AR')}</span><span>${pc(n)}%</span></div>`).join('')}</div></div>`:'<p class="xnote">Todavía no hay visitas registradas.</p>'}</div>
+    <div class="xcard"><h4>Qué día de la semana entra más gente</h4><p class="sub">Promedio por día${cerr.length<14?' · con pocas semanas todavía es orientativo':''}</p>
+      <div class="vsrc" style="margin-bottom:0">${wd.map(x=>`<div style="grid-template-columns:5.6em minmax(0,1fr) 3em"><span>${WN[x.k]}</span>${x.v===null?'<i></i>':`<b style="width:${(x.v/wm*100).toFixed(1)}%;background:var(--s1)"></b>`}<em style="text-align:right">${x.v===null?'—':vNum(x.v)}</em></div>`).join('')}</div></div>
+  </div>
+  <p class="xnote">Se cuenta una visita por persona por día, sin robots ni los navegadores donde se abrió esta app. Lo que llega desde WhatsApp figura como «Directo».</p>`;
+  const svg=$('#vssvg'),card=$('#vsc'),N=days.length;
+  const draw=()=>{
+    if(!svg.isConnected||!svg.clientWidth)return;
+    const W=svg.clientWidth,H=240,pl=34,pb=26,pt=18,mx=Math.max(4,xNice(0,Math.max(1,...vals)).hi),Y=v=>pt+(1-v/mx)*(H-pt-pb),st=(W-pl)/N,bw=Math.max(2,Math.min(46,st*.72)),ev=Math.max(1,Math.ceil(N/Math.max(2,Math.floor((W-pl)/58))));
+    let h='';for(let k=0;k<=4;k++){const v=mx/4*k;if(v%1)continue;h+=`<line class="grid" x1="${pl}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`}
+    days.forEach((d,i)=>{const cx=pl+st*i+st/2;let c=0;const fs=ord.filter(f=>(D[d]||{})[f]);
+      fs.forEach((f,j)=>{const n=D[d][f],y1=Y(c),y2=Y(c+n),x=cx-bw/2,hh=Math.max(1,y1-y2-(j?2:0)),u=j===fs.length-1,q=u?Math.min(4,hh,bw/2):0;c+=n;
+        h+=`<path d="M${x},${y2+hh}V${y2+q}Q${x},${y2} ${x+q},${y2}H${x+bw-q}Q${x+bw},${y2} ${x+bw},${y2+q}V${y2+hh}Z" fill="${VC[f]}"/>`});
+      if(c&&N<=14)h+=`<text x="${cx}" y="${Y(c)-6}" text-anchor="middle" style="fill:var(--ink);font-weight:700">${c}</text>`;
+      if((N-1-i)%ev===0)h+=`<text x="${cx}" y="${H-8}" text-anchor="${i===N-1&&N>14?'end':'middle'}">${d===hoy?'hoy':esc(vLab(d))}</text>`;
+      h+=`<rect x="${pl+st*i}" y="${pt}" width="${st}" height="${H-pt-pb}" fill="transparent" data-i="${i}"/>`});
+    svg.innerHTML=h;svg.setAttribute('viewBox',`0 0 ${W} ${H}`)};
+  draw();new ResizeObserver(draw).observe(svg);
+  svg.addEventListener('pointermove',e=>{const i=e.target.dataset&&e.target.dataset.i;if(i===undefined)return xTipOff(card);const d=days[+i],b=card.getBoundingClientRect();
+    xTip(card,`<b>${esc(vDate(d).toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'}))}</b><br>${vPlu(sum(d))}${d===hoy?' hasta ahora':''}${ord.filter(f=>(D[d]||{})[f]).map(f=>`<br><i style="background:${VC[f]}"></i>${esc(VF[f])}: ${D[d][f]}`).join('')}`,e.clientX-b.left,e.clientY-b.top)});
+  svg.addEventListener('pointerleave',()=>xTipOff(card));
+  const dc=$('#vdc');dc.addEventListener('pointermove',e=>{const f=e.target.dataset&&e.target.dataset.f;if(!f)return xTipOff(dc);const b=dc.getBoundingClientRect();xTip(dc,`<i style="background:${VC[f]}"></i><b>${esc(VF[f])}</b><br>${vPlu(src[f])} · ${pc(src[f])}%`,e.clientX-b.left,e.clientY-b.top)});
+  dc.addEventListener('pointerleave',()=>xTipOff(dc));
+}
+$('#vbody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.vpv)vpv=b.dataset.vpv;else if(b.dataset.vd)vdias=+b.dataset.vd;else return;
+  try{localStorage.setItem('fbh-vpv',vpv);localStorage.setItem('fbh-vdias',vdias)}catch(x){}
+  const q=b.dataset.vpv?`[data-vpv="${vpv}"]`:`[data-vd="${vdias}"]`;vRender();const n=$('#vbody '+q);if(n)n.focus({preventScroll:true})});
 function vRender(){
   if(mode!=='visit')return;
+  if(vpv==='panel')return vPanel();
   const byDay={},bySrc30={},hoy=arDay(new Date());
   const days=[];for(let i=29;i>=0;i--)days.push(arDay(new Date(Date.now()-i*864e5)));
   const d7=new Set(days.slice(-7)),d30=new Set(days);
@@ -1125,7 +1210,7 @@ function vRender(){
   const lab=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('es-AR',{day:'numeric',month:'short'}).replace('.','')};
   const src=Object.entries(bySrc30).sort((a,b)=>b[1]-a[1]),smax=Math.max(1,...src.map(x=>x[1]));
   const [y,m,dd]=VDESDE.split('-').map(Number);
-  $('#vbody').innerHTML=`<div class="xcards"><div><b>${byDay[hoy]||0}</b><span>hoy</span></div><div><b>${t7}</b><span>últimos 7 días</span></div><div><b>${t30}</b><span>últimos 30 días</span></div><div><b>${tot}</b><span>desde el ${esc(new Date(y,m-1,dd).toLocaleDateString('es-AR',{day:'numeric',month:'long'}))}</span></div></div>
+  $('#vbody').innerHTML=vSeg()+`<div class="xcards"><div><b>${byDay[hoy]||0}</b><span>hoy</span></div><div><b>${t7}</b><span>últimos 7 días</span></div><div><b>${t30}</b><span>últimos 30 días</span></div><div><b>${tot}</b><span>desde el ${esc(new Date(y,m-1,dd).toLocaleDateString('es-AR',{day:'numeric',month:'long'}))}</span></div></div>
   <h3 style="font:600 21px/1.2 var(--serif);margin:18px 0 4px">Día por día · últimos 30 días</h3>
   <div class="vchart">${days.map(d=>{const n=byDay[d]||0;return `<div class="${d===hoy?'hoy':''}" title="${esc(lab(d))}: ${n} visita${n===1?'':'s'}"><small>${n||''}</small><i style="height:${(n/max*100).toFixed(1)}%"></i></div>`}).join('')}</div>
   <div class="vdays">${days.map((d,i)=>`<span>${i%5===0||i===29?esc(lab(d)):''}</span>`).join('')}</div>
