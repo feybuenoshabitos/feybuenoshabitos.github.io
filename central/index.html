@@ -193,7 +193,7 @@ main{height:100dvh;overflow:auto;position:relative}
   </section>
   <section id="visit" hidden>
     <style>
-    #visit{max-width:1000px;margin:0 auto;padding:14px 24px 90px;--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--s7:light-dark(#6a4ce2,#9887ef);--so:light-dark(#9a9a9a,#6f6f6f)}
+    #visit{max-width:1000px;margin:0 auto;padding:14px 24px 90px;--s1:#1450F5;--s2:light-dark(#ee7fac,#e24d8b);--s3:light-dark(#f2a600,#d28e05);--s4:light-dark(#00b894,#00a888);--s5:light-dark(#ec4647,#eb6263);--s6:light-dark(#6a4ce2,#9887ef);--s7:light-dark(#008a17,#0aac23);--so:light-dark(#9a9a9a,#6f6f6f)}
     .vtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}
     .vtile{background:var(--side);border:1px solid var(--line);border-radius:16px;padding:14px 16px 12px;min-width:0}
     .vtile span{font-size:13px;color:var(--mute)}
@@ -1124,7 +1124,7 @@ $('#fback').addEventListener('click',()=>{cur=null;view('empty')});
 const VI=new Map(),VDESDE='2026-12-20',CL=new Map(),CDESDE='2026-12-25';
 const VF={instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',youtube:'YouTube',google:'Google',whatsapp:'WhatsApp',directo:'Directo (link o WhatsApp)',otro:'Otras páginas'};
 const arDay=d=>d.toLocaleDateString('en-CA',{timeZone:'America/Argentina/Buenos_Aires'});
-const VC={instagram:'var(--s1)',directo:'var(--s2)',google:'var(--s3)',facebook:'var(--s4)',tiktok:'var(--s5)',youtube:'var(--s6)',whatsapp:'var(--s7)',otro:'var(--so)'};
+const VC={instagram:'var(--s2)',directo:'var(--s1)',facebook:'var(--s3)',google:'var(--s4)',youtube:'var(--s5)',tiktok:'var(--s6)',whatsapp:'var(--s7)',otro:'var(--so)'};
 let vpv='resumen',vdias=30;try{vpv=localStorage.getItem('fbh-vpv')||'resumen';vdias=+localStorage.getItem('fbh-vdias')||30}catch(e){}
 const vPlu=n=>`${n.toLocaleString('es-AR')} visita${n===1?'':'s'}`;
 const vDate=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd)};
