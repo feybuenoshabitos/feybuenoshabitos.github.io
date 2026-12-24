@@ -942,7 +942,7 @@ tic(); setInterval(tic, 1000);
   if(ls.getItem('fbh-visita')===dia)return;
   var q=new URLSearchParams(location.search),u=(q.get('utm_source')||'').toLowerCase(),r='';
   try{r=new URL(document.referrer).hostname.toLowerCase()}catch(e){}
-  if(r===location.hostname)r='';
+  if(r===location.hostname||/(^|\.)soymicareboredo\.com$/.test(r))r='';
   var t=u+' '+r,f='directo';
   if(/Instagram/.test(ua)||/instagram|^ig\b/.test(t))f='instagram';
   else if(/FBAN|FBAV|FB_IAB/.test(ua)||/facebook|(^|\.)fb\./.test(t))f='facebook';
@@ -955,6 +955,27 @@ tic(); setInterval(tic, 1000);
   fetch('https://firestore.googleapis.com/v1/'+P+':commit?key=AIzaSyBJM3-XLwUgfKBYC7XnMZMyXmepXdiOSrA',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},
     body:JSON.stringify({writes:[{transform:{document:P+'/visitas/'+dia+'_'+f,fieldTransforms:[{fieldPath:'n',increment:{integerValue:'1'}}]}}]})})
   .then(function(x){if(x.ok)ls.setItem('fbh-visita',dia)}).catch(function(){});
+}catch(e){}})();
+</script>
+<script>
+/* Toques en los botones (privado): suma 1 por persona, por día y por botón. Se ve solo en /notas. */
+(function(){try{
+  if(navigator.webdriver||/bot|crawl|spider|slurp|preview|Lighthouse/i.test(navigator.userAgent||''))return;
+  var P='projects/fe-y-buenos-habitos-notas/databases/(default)/documents';
+  function suma(k){try{
+    if(localStorage.getItem('fbh-yo'))return;
+    var dia=new Date().toLocaleDateString('en-CA',{timeZone:'America/Argentina/Buenos_Aires'});
+    if(localStorage.getItem('fbh-c-'+k)===dia)return;
+    localStorage.setItem('fbh-c-'+k,dia);
+    fetch('https://firestore.googleapis.com/v1/'+P+':commit?key=AIzaSyBJM3-XLwUgfKBYC7XnMZMyXmepXdiOSrA',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({writes:[{transform:{document:P+'/clics/'+dia+'_'+k,fieldTransforms:[{fieldPath:'n',increment:{integerValue:'1'}}]}}]})})
+    .then(function(x){if(!x.ok)localStorage.removeItem('fbh-c-'+k)}).catch(function(){localStorage.removeItem('fbh-c-'+k)});
+  }catch(e){}}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a');if(!a)return;
+    if(a.hasAttribute('data-sumarme')){suma('sumarme');suma(a.closest('.hero')?'portada':a.closest('#planes')?'precio':'cierre')}
+    else if(a.classList.contains('wa-flota'))suma('whatsapp');
+  },true);
 }catch(e){}})();
 </script>
 </body>

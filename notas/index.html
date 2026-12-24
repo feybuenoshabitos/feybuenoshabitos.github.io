@@ -204,6 +204,8 @@ main{height:100dvh;overflow:auto;position:relative}
     .vdos{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px}
     .vdos .xdon{grid-template-columns:minmax(0,190px) minmax(0,1fr)}
     .vley{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:0 0 8px}
+    .vint .vsrc div{grid-template-columns:11em minmax(0,1fr) 7em}.vint .vsrc em{text-align:right}
+    @media(max-width:480px){.vint .vsrc div{grid-template-columns:minmax(0,1fr) auto}.vint .vsrc b{grid-column:1/-1;grid-row:2}}
     .vley em{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
     @media(max-width:860px){.vtiles{grid-template-columns:repeat(2,minmax(0,1fr))}.vdos{grid-template-columns:minmax(0,1fr)}}
     @media(max-width:480px){.vdos .xdon{grid-template-columns:minmax(0,1fr)}.vdos .xdon svg{max-width:220px;margin:0 auto}}
@@ -223,7 +225,7 @@ main{height:100dvh;overflow:auto;position:relative}
     <div class="bhead">
       <button class="gh bk" id="vback" type="button">‹ Notas</button>
       <h2>Visitas web</h2>
-      <span class="xnote" style="margin:0;width:100%">febuenoshabitos.com</span>
+      <span class="xnote" style="margin:0;width:100%">febuenoshabitos.com · también cuenta a quienes entran por soymicareboredo.com</span>
     </div>
     <div id="vbody"></div>
   </section>
@@ -1119,7 +1121,7 @@ $('#fbtn').addEventListener('click',()=>{cur=null;view('emb')});
 $('#fback').addEventListener('click',()=>{cur=null;view('empty')});
 
 /* Visitas */
-const VI=new Map(),VDESDE='2026-12-20';
+const VI=new Map(),VDESDE='2026-12-20',CL=new Map(),CDESDE='2026-12-25';
 const VF={instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',youtube:'YouTube',google:'Google',whatsapp:'WhatsApp',directo:'Directo (link o WhatsApp)',otro:'Otras páginas'};
 const arDay=d=>d.toLocaleDateString('en-CA',{timeZone:'America/Argentina/Buenos_Aires'});
 const VC={instagram:'var(--s1)',directo:'var(--s2)',google:'var(--s3)',facebook:'var(--s4)',tiktok:'var(--s5)',youtube:'var(--s6)',whatsapp:'var(--s7)',otro:'var(--so)'};
@@ -1152,6 +1154,12 @@ function vPanel(){
     const t=`data-f="${f}" fill="none" stroke="${VC[f]}" stroke-width="30"`;
     return sl.length===1?`<circle cx="${CX}" cy="${CX}" r="${R}" ${t}/>`:`<path d="M${CX+R*Math.cos(a)},${CX+R*Math.sin(a)}A${R},${R} 0 ${b-a>Math.PI?1:0} 1 ${CX+R*Math.cos(b)},${CX+R*Math.sin(b)}" ${t}/>`}).join('');
   const pc=n=>Math.round(n/Math.max(tot,1)*100);
+  /* interés: toques desde que se miden */
+  const ci=days[0]<CDESDE?CDESDE:days[0],C={};let cv=0;
+  for(const [id,n] of CL){const i=id.indexOf('_'),d=id.slice(0,i);if(i>0&&d>=ci&&d<=hoy)C[id.slice(i+1)]=(C[id.slice(i+1)]||0)+n}
+  days.forEach(d=>{if(d>=ci)cv+=sum(d)});
+  const ip=n=>cv?vNum(n/cv*100)+'%':'—',fila=(t,n,w,c,p)=>`<div><span>${t}</span><b style="width:${w}%;background:${c}${n?'':';visibility:hidden'}"></b><em>${n.toLocaleString('es-AR')}${p?` · ${p}`:''}</em></div>`,iw=n=>Math.min(100,n/Math.max(cv,1)*100).toFixed(1);
+  const inte=hoy<CDESDE?`<p class="xnote" style="margin:0">Se empieza a medir el ${esc(vLab(CDESDE))}.</p>`:`<div class="vsrc" style="margin-bottom:8px">${fila('Entraron a la página',cv,cv?100:0,'var(--s1)','')}${fila('Tocaron para sumarse',C.sumarme||0,iw(C.sumarme||0),'var(--s1)',ip(C.sumarme||0))}${fila('Tocaron WhatsApp',C.whatsapp||0,iw(C.whatsapp||0),'var(--s1)',ip(C.whatsapp||0))}</div>${C.sumarme?`<p class="xnote" style="margin:0">Dónde tocaron para sumarse: portada ${C.portada||0} · recuadro del precio ${C.precio||0} · cierre ${C.cierre||0}.</p>`:''}`;
   /* promedio por día de la semana, sin contar hoy porque no terminó */
   const wd=[1,2,3,4,5,6,0].map(k=>{const l=cerr.filter(d=>vDate(d).getDay()===k);return{k,n:l.length,v:l.length?l.reduce((t,d)=>t+sum(d),0)/l.length:null}}),wm=Math.max(1,...wd.map(x=>x.v||0)),WN=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
   $('#vbody').innerHTML=vSeg()+`<div class="vtiles">
@@ -1169,6 +1177,7 @@ function vPanel(){
     <div class="xcard"><h4>Qué día de la semana entra más gente</h4><p class="sub">Promedio por día${cerr.length<14?' · con pocas semanas todavía es orientativo':''}</p>
       <div class="vsrc" style="margin-bottom:0">${wd.map(x=>`<div style="grid-template-columns:5.6em minmax(0,1fr) 3em"><span>${WN[x.k]}</span>${x.v===null?'<i></i>':`<b style="width:${(x.v/wm*100).toFixed(1)}%;background:var(--s1)"></b>`}<em style="text-align:right">${x.v===null?'—':vNum(x.v)}</em></div>`).join('')}</div></div>
   </div>
+  <div class="xcard vint"><h4>Cuánta gente se interesa</h4><p class="sub">De cada visita, cuántas tocaron un botón${days[0]<CDESDE?` · desde el ${esc(vLab(CDESDE))}`:''}. Tocar para sumarse abre Skool: no quiere decir que hayan pagado.</p>${inte}</div>
   <p class="xnote">Se cuenta una visita por persona por día, sin robots ni los navegadores donde se abrió esta app. Lo que llega desde WhatsApp figura como «Directo».</p>`;
   const svg=$('#vssvg'),card=$('#vsc'),N=days.length;
   const draw=()=>{
@@ -1687,6 +1696,7 @@ try{
     },()=>{if(mode==='emb')toast('No se pudieron cargar los embudos.')}));
     try{localStorage.setItem('fbh-yo','1')}catch(e){}
     subs.push(db.collection('visitas').onSnapshot(snap=>{VI.clear();for(const d of snap.docs)VI.set(d.id,+(d.data().n)||0);vRender()},()=>{if(mode==='visit')toast('No se pudieron cargar las visitas.')}));
+    subs.push(db.collection('clics').onSnapshot(snap=>{CL.clear();for(const d of snap.docs)CL.set(d.id,+(d.data().n)||0);if(vpv==='panel')vRender()},()=>{}));
     subs.push(db.collection('gastos').onSnapshot(snap=>{
       const seen=new Set();
       for(const d of snap.docs){const id=d.id;seen.add(id);if(gpend.has(id)||gbusy.has(id))continue;G.set(id,{...d.data()})}
