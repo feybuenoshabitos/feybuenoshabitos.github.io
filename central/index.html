@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="icono.png">
 <link rel="apple-touch-icon" href="icono-180.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,50&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,50;1,9..144,400..700,50&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#F7F8FC,#121212);--side:light-dark(#ECEFFB,#1A1A1B);--line:light-dark(#D6DCEE,#2D2D30);--ink:light-dark(#0A1535,#ECEDF1);--mute:light-dark(#4A5476,#9C9FA8);--hov:light-dark(#E1E6F8,#242427);--sel:light-dark(#DCE4FF,#1C2647);--acc:light-dark(#1450F5,#7FA2FF);--pen:#F3C24F;--si:#1FC17A;--no:#E5484D;--serif:"Fraunces",Georgia,serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -25,6 +25,50 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 <script>try{document.documentElement.dataset.modo=localStorage.getItem('fbh-modo')||'dark'}catch(e){document.documentElement.dataset.modo='dark'}</script>
 </head>
 <body>
+<div class="loader" id="loader" role="status" aria-label="Cargando">
+  <style>
+  .loader{display:grid;position:fixed;inset:0;z-index:100;place-items:center;background:#1450F5;color:#fff;clip-path:inset(0 0 0 0);transition:clip-path 1s cubic-bezier(.77,0,.18,1)}
+  .loader.fuera{clip-path:inset(0 0 100% 0);pointer-events:none}
+  .ld{text-align:center;padding:0 24px;transition:transform 1s cubic-bezier(.77,0,.18,1),opacity .6s ease}
+  .loader.fuera .ld{transform:translateY(-40px);opacity:0}
+  .ld-mem{font:italic 500 clamp(1.7rem,7vw,2.6rem)/1 var(--serif);margin:0 0 10px;opacity:0;transform:translateY(14px);animation:ldsube .9s .1s cubic-bezier(.2,.7,.2,1) forwards}
+  .ld-tit{font:700 clamp(2rem,9.5vw,4.4rem)/1 var(--serif);letter-spacing:.02em;margin:0}
+  .ld-tit .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.2em .02em .06em;margin-top:-.2em}
+  .ld-tit .c{display:inline-block;transform:translateY(160%);animation:ldletra .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.2s + var(--i)*32ms)}
+  .ld-barra{width:min(240px,60vw);height:2px;background:rgba(255,255,255,.22);margin:34px auto 12px;border-radius:2px;overflow:hidden}
+  .ld-barra i{display:block;height:100%;width:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
+  .ld-pct{font-size:.8rem;letter-spacing:.12em;opacity:.75;margin:0;font-variant-numeric:tabular-nums}
+  .ld-av{font-size:.9rem;margin:14px 0 0;min-height:1.5em}
+  @keyframes ldsube{to{opacity:1;transform:none}}
+  @keyframes ldletra{to{transform:none}}
+  @media (prefers-reduced-motion:reduce){.ld-mem{opacity:1;transform:none}.ld-tit .c{transform:none}}
+  </style>
+  <div class="ld" aria-hidden="true">
+    <p class="ld-mem">Central</p>
+    <p class="ld-tit" id="ld-tit">FE Y BUENOS HÁBITOS</p>
+    <div class="ld-barra"><i id="ld-fill"></i></div>
+    <p class="ld-pct"><span id="ld-num">0</span>%</p>
+    <p class="ld-av" id="ld-av"></p>
+  </div>
+</div>
+<script>
+/* Carga inicial, igual a la de la página principal. Se va sola cuando ya están las notas (o si hace falta entrar). */
+(()=>{
+  const q=i=>document.getElementById(i),L=q('loader'),t0=performance.now();let n=0,ok=false;
+  q('ld-tit').innerHTML=q('ld-tit').textContent.split(' ').map(w=>'<span class="w">'+[...w].map(c=>`<span class="c" style="--i:${n++}">${c}</span>`).join('')+'</span>').join(' ');
+  window.cargaLista=()=>{ok=true};
+  const av=setTimeout(()=>{q('ld-av').textContent='Tarda en conectar… revisá la conexión.'},10000);
+  let sh=0;
+  (function paso(now){
+    const el=now-t0;
+    sh+=((ok?100:Math.min(88,el/14))-sh)*.1;
+    if(ok&&el>1300&&sh>99.4)sh=100;
+    q('ld-fill').style.transform=`scaleX(${Math.max(0,sh)/100})`;q('ld-num').textContent=Math.max(0,Math.round(sh));
+    if(sh>=100){clearTimeout(av);setTimeout(()=>{L.classList.add('fuera');setTimeout(()=>L.remove(),1300)},200);return}
+    requestAnimationFrame(paso);
+  })(t0);
+})();
+</script>
 <div class="app">
 
 <style>
@@ -502,7 +546,7 @@ main{height:100dvh;overflow:auto;position:relative}
   </div>
   <div class="row"><button class="gh" id="cpd" type="button">Descartar</button><button class="gh" id="cpc" type="button">Cerrar y seguir después</button></div>
 </div></div>
-<section id="login" class="login">
+<section id="login" class="login" hidden>
   <style>
   .login{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:24px;text-align:center}
   .login>div{max-width:420px}
@@ -1232,7 +1276,7 @@ $('#vback').addEventListener('click',()=>{cur=null;view('empty')});
 
 /* Facturación */
 const G=new Map(),CI=new Map(),gpend=new Set(),gbusy=new Set(),gtim={};
-let XC={casa:'oficial',tc:'',ver:'ARS'},xLive={},xcfgPend=false;
+let XC={casa:'oficial',tc:'',ver:'ARS'},xLive={},xFail=false,xcfgPend=false;
 const CASAS={oficial:'Oficial',bolsa:'MEP',blue:'Blue',manual:'A mano'};
 const SUG=[
   {nombre:'Edición de videos',tipo:'mensual',moneda:'ARS'},
@@ -1355,8 +1399,7 @@ function xRender(){
   $('#xbody').innerHTML=`<div class="xbar"><span>Ver en</span><div class="xseg">${['ARS','USD'].map(c=>`<button type="button" data-ver="${c}" aria-pressed="${ver===c}">${c==='ARS'?'Pesos':'Dólares'}</button>`).join('')}</div>
     <span>Dólar</span><select id="xcasa" aria-label="Qué dólar usar">${Object.keys(CASAS).map(k=>`<option value="${k}"${XC.casa===k?' selected':''}>${CASAS[k]}</option>`).join('')}</select>
     <input id="xtc" type="number" inputmode="decimal" min="0" step="any" aria-label="Valor del dólar en pesos" ${XC.casa==='manual'?'':'readonly'}>
-    <span id="xtcinfo">${XC.casa==='manual'?'pesos por dólar':(live?`venta · actualizado ${esc(fecha)}`:'buscando cotización…')}</span></div>
-  ${mix&&!t?'<p class="xnote neg">Hay montos en pesos y en dólares: cargá el valor del dólar para poder sumarlos.</p>':''}
+    <span id="xtcinfo">${XC.casa==='manual'?'pesos por dólar':(live?`venta · actualizado ${esc(fecha)}`:(xFail?'no se pudo traer la cotización: elegí «A mano»':'buscando cotización…'))}</span></div>
   <div class="xcards" id="xcards"></div>
   <p class="xnote" id="xsub"></p>
   <div class="xpv"><span>Ver como</span><div class="xseg" role="group" aria-label="Tipo de panel">${[['resumen','Resumen'],['circular','Circular'],['barras','Barras'],['lineas','Líneas']].map(([k,l])=>`<button type="button" data-pv="${k}" aria-pressed="${xpv===k}">${l}</button>`).join('')}</div></div>
@@ -1413,11 +1456,11 @@ function xData(){
   if(shown!==want&&!f)xRender();else xSync();
 }
 async function xRate(){
-  for(const c of ['oficial','bolsa','blue']){
-    if(xLive[c]&&Date.now()-xLive[c]._t<6e5)continue;
+  await Promise.all(['oficial','bolsa','blue'].map(async c=>{
+    if(xLive[c]&&Date.now()-xLive[c]._t<6e5)return;
     try{const r=await fetch('https://dolarapi.com/v1/dolares/'+c);if(r.ok){const j=await r.json();if(j&&j.venta>0)xLive[c]={venta:+j.venta,fechaActualizacion:j.fechaActualizacion,_t:Date.now()}}}catch(e){}
-  }
-  if(mode==='fact'){const i=$('#xtcinfo');if(XC.casa!=='manual'&&!xLive[XC.casa]&&i)i.textContent='no se pudo traer la cotización: elegí «A mano»';xRender()}
+  }));
+  xFail=XC.casa!=='manual'&&!xLive[XC.casa];if(mode==='fact')xRender()
 }
 function gqueue(id,now){if(!db){toast('Todavía no hay conexión.');return}gpend.add(id);clearTimeout(gtim[id]);gtim[id]=setTimeout(()=>gflush(id),now?0:650)}
 async function gflush(id){
@@ -1582,6 +1625,7 @@ const FB={apiKey:"AIzaSyBJM3-XLwUgfKBYC7XnMZMyXmepXdiOSrA",authDomain:"fe-y-buen
 const ALLOW=['arosvaz19@gmail.com','espiritualmic@gmail.com'];
 let subs=[];
 function login(msg,other){
+  cargaLista();
   $('#login').hidden=false;$('#lmsg').textContent=msg;
   $('#lopts').hidden=!!other;$('#lout').hidden=!other;
   if(!other&&window.gsiShow)gsiShow();
@@ -1665,7 +1709,7 @@ try{
     me=u.uid;db=firebase.firestore();
     names[me]=u.displayName||u.email;
     db.doc('perfiles/'+me).set({nombre:u.displayName||'',email:em},{merge:true}).catch(()=>{});
-    status('Conectando…');
+    status('Conectando…');setTimeout(cargaLista,6000);xRate();
     lt=setTimeout(()=>status('Tarda en conectar… revisá la conexión.'),10000);
     subs.push(db.collection('perfiles').onSnapshot(snap=>{
       for(const d of snap.docs){const p=d.data();names[d.id]=(p.nombre||'').split(' ')[0]||p.email||''}
@@ -1687,7 +1731,8 @@ try{
       if(cur&&mode==='ed')fill(false);
       if(mode==='graph')gsync(true);
       if(mode==='board')board();
-    },err=>{clearTimeout(lt);status('No se pudieron cargar las notas.')}));
+      cargaLista();
+    },err=>{cargaLista();clearTimeout(lt);status('No se pudieron cargar las notas.')}));
     subs.push(db.collection('embudos').onSnapshot(snap=>{
       const seen=new Set();
       for(const d of snap.docs){const id=d.id;seen.add(id);if(fpend.has(id)||fbusy.has(id))continue;FB_.set(id,JSON.parse(JSON.stringify(d.data())))}
