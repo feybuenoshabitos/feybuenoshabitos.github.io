@@ -328,16 +328,16 @@ html[data-sec="azul"] main .pcard .btn-azul{background:var(--azul);color:#fff}
 
 .bar-acc{display:flex;align-items:center;gap:8px}
 /* Marca: letras en 3D que flotan, sin caja */
-.tv{--e:1;--lado:#9FB6FF;--piso:rgba(20,60,190,.22);display:block;flex:none;perspective:420px;text-decoration:none;color:var(--fg);-webkit-tap-highlight-color:transparent}
-.tv-3d{display:block;text-align:center;transform-style:preserve-3d;transform:rotateY(18deg) rotateX(6deg);animation:tvflota 7s ease-in-out infinite}
-.tv-t{position:relative;display:block;transform-style:preserve-3d;font:700 calc(1.22rem*var(--e))/1.15 var(--serif);word-spacing:.1em;white-space:nowrap}
-.tv-t b{position:relative;display:block;font-weight:inherit;transform:translateZ(5px)}
-.tv-t i{position:absolute;inset:0;font-style:normal;color:var(--lado);transform:translate(0,calc(var(--z)*.45px)) translateZ(calc(5px - var(--z)*1.5px));transition:color .9s ease}
-.tv-t i:first-child{text-shadow:0 6px 7px var(--piso)}
+.tv{--e:1;--letra:var(--azul);--lado:#0D3BC4;--brillo:rgba(20,80,245,.2);display:block;flex:none;perspective:420px;text-decoration:none;color:var(--fg);-webkit-tap-highlight-color:transparent}
+.tv-3d{display:block;text-align:center;transform-style:preserve-3d;transform:rotateY(14deg) rotateX(4deg);animation:tvflota 7s ease-in-out infinite}
+.tv-t{position:relative;display:block;transform-style:preserve-3d;font:600 calc(1.24rem*var(--e))/1.15 var(--serif);word-spacing:.1em;white-space:nowrap}
+.tv-t b{position:relative;display:block;color:var(--letra);transition:color .9s ease;font-weight:inherit;transform:translateZ(5px)}
+.tv-t i{position:absolute;inset:0;font-style:normal;color:var(--lado);transform:translateZ(calc(5px - var(--z)*1.3px));transition:color .9s ease}
+.tv-t i:first-child{text-shadow:0 0 9px var(--brillo)}
 .tv-3d small{display:block;margin-top:calc(3px*var(--e));font:700 calc(.8rem*var(--e))/1.2 var(--sans);white-space:nowrap;transform:translateZ(9px)}
-html[data-sec="noche"] .tv{--lado:#2F5BE8;--piso:transparent}
-html[data-sec="azul"] .tv{--lado:#0A2C9E;--piso:transparent}
-@keyframes tvflota{0%,100%{transform:translateY(1px) rotateY(18deg) rotateX(6deg)}50%{transform:translateY(-3px) rotateY(-18deg) rotateX(-4deg)}}
+html[data-sec="noche"] .tv{--letra:#fff;--lado:#8FA9FF;--brillo:rgba(75,123,255,.32)}
+html[data-sec="azul"] .tv{--letra:#fff;--lado:#B9CAFF;--brillo:rgba(255,255,255,.18)}
+@keyframes tvflota{0%,100%{transform:translateY(1px) rotateY(14deg) rotateX(4deg)}50%{transform:translateY(-3px) rotateY(-14deg) rotateX(-4deg)}}
 @media (max-width:480px){.tv{--e:.86}}
 @media (max-width:374px){.tv{--e:.77}}
 @media (max-width:345px){.tv{--e:.7}.bar .btn-donar svg{display:none}}
@@ -440,7 +440,7 @@ html[data-sec="azul"] main .btn-azul{background:#fff;color:var(--azul);box-shado
   <div class="wrap">
     <a class="tv" href="#inicio" aria-label="Fe y Buenos Hábitos, la palabra en acción. Ir al inicio">
       <span class="tv-3d" aria-hidden="true">
-        <span class="tv-t"><i style="--z:3">Fe y Buenos Hábitos</i><i style="--z:2">Fe y Buenos Hábitos</i><i style="--z:1">Fe y Buenos Hábitos</i><b>Fe y Buenos Hábitos</b></span>
+        <span class="tv-t"><i style="--z:2">Fe y Buenos Hábitos</i><i style="--z:1">Fe y Buenos Hábitos</i><b>Fe y Buenos Hábitos</b></span>
         <small>La palabra en acción</small>
       </span>
     </a>
