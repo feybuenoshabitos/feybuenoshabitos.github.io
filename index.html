@@ -327,13 +327,33 @@ html[data-sec="azul"] main .pcard .btn-azul{background:var(--azul);color:#fff}
 .cierre-dest{font:italic 500 clamp(1.6rem,6vw,2.4rem)/1.2 var(--serif);margin:16px auto 30px}
 
 .bar-acc{display:flex;align-items:center;gap:8px}
+/* Cartel de la marca: una pantalla de TV en 3D que flota */
+.tv{--e:1;position:relative;display:block;flex:none;perspective:520px;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.tv::after{content:"";position:absolute;left:12%;right:6%;bottom:-9px;height:9px;border-radius:50%;background:radial-gradient(closest-side,rgba(4,10,40,.42),transparent);animation:tvsombra 7s ease-in-out infinite}
+.tv-3d{position:relative;display:block;transform-style:preserve-3d;transform:rotateY(20deg) rotateX(5deg);animation:tvflota 7s ease-in-out infinite}
+.tv-3d>i{position:absolute;inset:0;border-radius:calc(11px*var(--e));background:#050B22;transform:translateZ(-3px)}
+.tv-3d>i:nth-child(2){transform:translateZ(-6px)}
+.tv-3d>i:nth-child(3){transform:translateZ(-9px)}
+.tv-3d>i:nth-child(4){transform:translateZ(-12px);background:#1B2A5E}
+.tv-marco{position:relative;display:block;padding:calc(3.5px*var(--e));border-radius:calc(11px*var(--e));background:linear-gradient(160deg,#2A3A70,#0A1535 45%,#050B22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.tv-pant{position:relative;display:block;overflow:hidden;border-radius:calc(8px*var(--e));padding:calc(8px*var(--e)) calc(14px*var(--e)) calc(7px*var(--e));text-align:center;color:#fff;background:radial-gradient(120% 140% at 50% 0,#4B7BFF,#1450F5 55%,#0B37BE);box-shadow:inset 0 0 12px rgba(3,14,70,.5)}
+.tv-pant::before{content:"";position:absolute;inset:0;background:linear-gradient(112deg,rgba(255,255,255,.3) 0 24%,rgba(255,255,255,.05) 42%,transparent 43%)}
+.tv-pant b{position:relative;display:block;font:600 calc(1.02rem*var(--e))/1.15 var(--serif);white-space:nowrap;text-shadow:0 1px 2px rgba(3,14,70,.45)}
+.tv-pant small{position:relative;display:block;margin-top:calc(2px*var(--e));font:700 calc(.76rem*var(--e))/1.2 var(--sans);white-space:nowrap;color:#E4EBFF}
+@keyframes tvflota{0%,100%{transform:translateY(0) rotateY(20deg) rotateX(5deg)}50%{transform:translateY(-2px) rotateY(-14deg) rotateX(-3deg)}}
+@keyframes tvsombra{0%,100%{transform:none;opacity:1}50%{transform:scaleX(.88);opacity:.6}}
+.ready .tv-pant b,.ready .tv-pant small{animation:tvprende .9s .5s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes tvprende{0%{opacity:0;transform:scaleY(.05)}45%{opacity:1}100%{opacity:1;transform:none}}
+@media (max-width:480px){.tv{--e:.9}}
+@media (max-width:374px){.tv{--e:.8}}
+@media (max-width:345px){.tv{--e:.71}.bar .btn-donar svg{display:none}}
 .bar .btn-donar{gap:6px;padding:0 15px;background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fg) 35%,transparent)}
 .bar .btn-donar svg{color:#E0475B}
 .bar .btn-donar:hover{box-shadow:inset 0 0 0 1.5px var(--fg)}
 .bar .btn{white-space:nowrap}
-@media (max-width:480px){.bar-acc{gap:6px}.bar .btn{min-height:38px;padding:0 13px;font-size:.82rem}.bar .btn-donar{padding:0 11px}.bar .marca{font-size:1.05rem}}
+@media (max-width:480px){.bar-acc{gap:6px}.bar .btn{min-height:38px;padding:0 13px;font-size:.82rem}.bar .btn-donar{padding:0 11px}}
 @media (max-width:480px){.cta-h .btn-wa{font-size:.88rem;padding:0 16px;gap:8px}}
-@media (max-width:360px){.bar .marca{font-size:.92rem}.bar .btn{padding:0 11px;font-size:.78rem}.bar .btn-donar{padding:0 9px}}
+@media (max-width:360px){.bar .btn{padding:0 11px;font-size:.78rem}.bar .btn-donar{padding:0 9px}}
 footer{background:var(--tinta);color:rgba(255,255,255,.72);padding:44px 0 calc(44px + env(safe-area-inset-bottom));font-size:.92rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:center}
 footer nav{display:flex;gap:20px;flex-wrap:wrap}
@@ -406,7 +426,7 @@ html[data-sec="azul"] main .btn-azul{background:#fff;color:var(--azul);box-shado
   .globos{columns:3}
 }
 .rm *,.rm *::before,.rm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-.don-diez b,.don-lead,.stats b,.titulo,.ld-tit,.ld-mem,h1,h2,h3,.cuenta b,.marca,.precio-n,.dentro-n,.cierre-dest{font-optical-sizing:auto;font-variation-settings:"SOFT" 100,"WONK" 0}
+.don-diez b,.don-lead,.stats b,.titulo,.ld-tit,.ld-mem,h1,h2,h3,.cuenta b,.tv-pant b,.precio-n,.dentro-n,.cierre-dest{font-optical-sizing:auto;font-variation-settings:"SOFT" 100,"WONK" 0}
 </style>
 </head>
 <body>
@@ -424,7 +444,12 @@ html[data-sec="azul"] main .btn-azul{background:#fff;color:var(--azul);box-shado
 
 <header class="bar" id="bar">
   <div class="wrap">
-    <a class="marca" href="#inicio"><span>Mica</span><em>Reboredo</em></a>
+    <a class="tv" href="#inicio" aria-label="Fe y Buenos Hábitos, la palabra en acción. Ir al inicio">
+      <span class="tv-3d" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+        <span class="tv-marco"><span class="tv-pant"><b>Fe y Buenos Hábitos</b><small>La palabra en acción</small></span></span>
+      </span>
+    </a>
     <div class="bar-acc">
       <a class="btn btn-donar" href="#donaciones" data-ir="#donaciones"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Donar</a>
       <a class="btn" href="#planes" data-ir="#planes">Sumate</a>
