@@ -58,7 +58,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 (()=>{
   const q=i=>document.getElementById(i),L=q('loader'),t0=performance.now();let n=0,ok=false;
   q('ld-tit').innerHTML=q('ld-tit').textContent.split(' ').map(w=>'<span class="w">'+[...w].map(c=>`<span class="c" style="--i:${n++}">${c}</span>`).join('')+'</span>').join(' ');
-  window.cargaLista=()=>{ok=true};
+  let ido=false;
+  const abrir=()=>{if(ido)return;ido=true;clearTimeout(av);L.classList.add('fuera');setTimeout(()=>L.remove(),1300)};
+  // Aunque el navegador frene la animación, se abre igual
+  window.cargaLista=()=>{if(!ok){ok=true;setTimeout(abrir,Math.max(1300-(performance.now()-t0),0)+1500)}};
   /* Que nada pueda dejar la carga esperando para siempre */
   const C=window.CARGA={paso:'librerías',pend:0,err:''};
   addEventListener('error',e=>{if(e.message)C.err=e.message});
@@ -87,7 +90,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
     sh+=((ok?100:Math.min(88,el/14))-sh)*.1;
     if(ok&&el>1300&&sh>99.4)sh=100;
     q('ld-fill').style.transform=`scaleX(${Math.max(0,sh)/100})`;q('ld-num').textContent=Math.max(0,Math.round(sh));
-    if(sh>=100){clearTimeout(av);setTimeout(()=>{L.classList.add('fuera');setTimeout(()=>L.remove(),1300)},200);return}
+    if(sh>=100){setTimeout(abrir,200);return}
     requestAnimationFrame(paso);
   })(t0);
 })();
