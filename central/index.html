@@ -39,6 +39,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
   .ld-barra i{display:block;height:100%;width:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
   .ld-pct{font-size:.8rem;letter-spacing:.12em;opacity:.75;margin:0;font-variant-numeric:tabular-nums}
   .ld-av{font-size:.95rem;margin:22px 0 0}
+  .ld-av small{display:block;margin-top:16px;opacity:.75}
   .ld-av button{margin-top:14px;min-height:46px;padding:0 24px;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;background:none;color:#fff;font-weight:700;font-size:.95rem;cursor:pointer}
   @keyframes ldsube{to{opacity:1;transform:none}}
   @keyframes ldletra{to{transform:none}}
@@ -49,7 +50,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
     <p class="ld-tit" id="ld-tit">FE Y BUENOS HÁBITOS</p>
     <div class="ld-barra"><i id="ld-fill"></i></div>
     <p class="ld-pct"><span id="ld-num">0</span>%</p>
-    <p class="ld-av" id="ld-av" hidden>Está tardando más de lo normal.<br><button type="button" onclick="location.reload()">Volver a intentar</button></p>
+    <p class="ld-av" id="ld-av" hidden>Está tardando más de lo normal.<br><button type="button" onclick="location.reload()">Volver a intentar</button><small id="ld-det"></small></p>
   </div>
 </div>
 <script>
@@ -58,7 +59,28 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
   const q=i=>document.getElementById(i),L=q('loader'),t0=performance.now();let n=0,ok=false;
   q('ld-tit').innerHTML=q('ld-tit').textContent.split(' ').map(w=>'<span class="w">'+[...w].map(c=>`<span class="c" style="--i:${n++}">${c}</span>`).join('')+'</span>').join(' ');
   window.cargaLista=()=>{ok=true};
-  const av=setTimeout(()=>{q('ld-av').hidden=false},8000);
+  /* Que nada pueda dejar la carga esperando para siempre */
+  const C=window.CARGA={paso:'librerías',pend:0,err:''};
+  addEventListener('error',e=>{if(e.message)C.err=e.message});
+  addEventListener('unhandledrejection',e=>{C.err=String(e.reason&&(e.reason.code||e.reason.message)||e.reason)});
+  // 1) Si el almacenamiento del navegador ya se trabó una vez, la sesión se guarda en el otro (localStorage)
+  try{if(localStorage.getItem('fbh-sinidb')){C.sinidb=true;Object.defineProperty(window,'indexedDB',{value:undefined,configurable:true})}}catch(e){}
+  // 2) Las consultas de sesión a Google se cortan a los 6 s: se sigue con la sesión guardada
+  const f0=window.fetch;
+  window.fetch=function(u,o){
+    const url=String(u&&u.url||u);
+    if(!/accounts:lookup|securetoken\.googleapis/.test(url))return f0.apply(this,arguments);
+    C.pend++;const ac=new AbortController(),t=setTimeout(()=>ac.abort(),6000);
+    return f0.call(window,u,{...o,signal:ac.signal}).finally(()=>{clearTimeout(t);C.pend--});
+  };
+  // 3) Si a los 7 s la sesión no contestó y no hay consultas en curso, el trabado es el almacenamiento
+  C.vigilar=()=>{C.paso='sesión';const mirar=()=>{
+    if(C.paso!=='sesión')return;
+    if(C.pend){setTimeout(mirar,1500);return}
+    if(C.sinidb)return;
+    try{localStorage.setItem('fbh-sinidb','1');if(localStorage.getItem('fbh-sinidb'))location.reload()}catch(e){}
+  };setTimeout(mirar,7000)};
+  const av=setTimeout(()=>{q('ld-det').textContent='Detalle: '+C.paso+(C.pend?' · esperando a Google':'')+(C.sinidb?' · modo 2':'')+(C.err?' · '+C.err.slice(0,120):'');q('ld-av').hidden=false},11000);
   let sh=0;
   (function paso(now){
     const el=now-t0;
@@ -1704,9 +1726,11 @@ try{
   $('#lout').addEventListener('click',async()=>{try{google.accounts.id.disableAutoSelect()}catch(e){}await auth.signOut()});
   $('#salir').addEventListener('click',()=>{try{google.accounts.id.disableAutoSelect()}catch(e){}auth.signOut()});
   $('#lcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);toast('Link copiado')}catch(e){toast(location.href)}});
+  CARGA.vigilar();
   auth.onAuthStateChanged(u=>{
+    CARGA.paso='notas';
     stopAll();
-    if(!u){db=null;me=null;login('Entrá con tu cuenta de Google para ver y editar las notas.');return}
+    if(!u){db=null;me=null;login(CARGA.sinidb?'Tu navegador había dejado trabada la sesión anterior. Entrá una vez más y queda guardada.':'Entrá con tu cuenta de Google para ver y editar las notas.');return}
     const em=(u.email||'').toLowerCase();
     if(!ALLOW.includes(em)){db=null;login(`${u.email} no tiene acceso a estas notas.`,true);return}
     $('#login').hidden=true;
